@@ -1,0 +1,10 @@
+{
+  "versao": 1,
+  "fonte": "Defesa Civil Nacional — IDAP (Interface de Divulgação de Alertas Públicos), feed CAP 1.2",
+  "fonte_url": "https://idapfile.mdr.gov.br/idap/api/rss/cap",
+  "gerado_em": "2026-12-06T16:49:01+00:00",
+  "feed_atualizado_em": "2026-12-06T16:44:07Z",
+  "alertas_no_feed": 61,
+  "aviso": "Alertas que as Defesas Civis mandaram à população de SC pela IDAP, como publicados, com emissor e hora. Não são faixa de rio, não disparam aviso de cota e não substituem o 199. O feed guarda só ~12 h; alerta que saiu dele fica aqui enquanto vale (`no_feed: false`). `cidades_do_projeto` só casa o nome do município do alerta com o de estacoes.json.",
+  "alertas": []
+}
