@@ -1,0 +1,59 @@
+{
+  "versao": 1,
+  "gerado_em": "2026-12-12T16:02:42+00:00",
+  "fonte": "Defesa Civil de Itajaí / UNIVALI — marégrafo de Cabeçudas",
+  "fonte_url": "https://monitoramento.defesacivil.itajai.sc.gov.br/monitoramento/maregrafo",
+  "estacao": {
+    "id": "itajai-cabecudas",
+    "nome": "Cabeçudas Iate Clube (MRG01), na foz do Itajaí-Açu",
+    "endpoint": "/monitoramento/maregrafo",
+    "km_da_foz": 0
+  },
+  "horario": "As leituras vêm em UTC com 'Z' e as previsões com '-03:00'; aqui `medido_em` e os extremos são horário de Brasília sem fuso, como o resto do projeto.",
+  "unidade": "m",
+  "unidade_na_fonte": "metro (campos nivel_* da página)",
+  "referencia_vertical": {
+    "status": "confirmada",
+    "descricao": "zero da DHN (nível de redução)",
+    "fonte": "painel “MRG01 - Iate Clube - Maré Medida e Maré Prevista (DHN)” do portal da Defesa Civil de Itajaí, campo nivel_dhn, conferido em 23/11/2026"
+  },
+  "situacao": "medindo",
+  "frescor_max_min": 60,
+  "idade_min_na_coleta": 2.7,
+  "leituras_coerentes": 144,
+  "leituras_na_fonte": 144,
+  "ultima_medicao": {
+    "medido_em": "2026-12-12T13:00:03",
+    "observada_m": 1.244,
+    "astronomica_m": 0.674,
+    "diferenca_observado_astronomica_m": 0.57
+  },
+  "astronomica_fonte": "a previsão que o próprio portal publica para o MRG01 (Parceria Defesa Civil Itajaí / UNIVALI), no mesmo horário e no zero da DHN",
+  "previsao": {
+    "fonte": "previsão publicada no mesmo painel (Parceria Defesa Civil Itajaí / UNIVALI)",
+    "referencia": "zero da DHN (nível de redução)",
+    "extremos": [
+      {
+        "tipo": "preamar",
+        "quando": "2026-12-12T16:20",
+        "altura_m": 0.87
+      },
+      {
+        "tipo": "baixamar",
+        "quando": "2026-12-12T22:25",
+        "altura_m": 0.11
+      },
+      {
+        "tipo": "preamar",
+        "quando": "2026-12-13T04:25",
+        "altura_m": 1.03
+      },
+      {
+        "tipo": "baixamar",
+        "quando": "2026-12-13T08:45",
+        "altura_m": 0.44
+      }
+    ]
+  },
+  "aviso": "Nível do mar na foz do Itajaí-Açu, no zero da DHN: não é régua de rio e não se compara com cota de rio. A diferença para a maré prevista não tem uma causa só: pode vir de vento, pressão, da água do rio e de outros efeitos."
+}
