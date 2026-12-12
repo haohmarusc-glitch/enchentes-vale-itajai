@@ -16,7 +16,7 @@ navegador do Jefferson não estava conectado à sessão.
 | # | Fonte | O que é | Situação | Vale para |
 |---|---|---|---|---|
 | 1 | **ANA — telemetria (`telemetriaws1.ana.gov.br/ServiceANA.asmx`)** | web service sem cadastro: lista de estações telemétricas e dados horários (nível, vazão, chuva) | **abre daqui em HTTPS** (antes ficava bloqueado); `robots.txt` 404 | estações das hidrelétricas na bacia; conferência de Blumenau |
-| 2 | ANA — `HidroWebService` (API nova, REST/OAuth) | séries telemétricas "adotadas" | pede cadastro por e-mail (`telemetria@ana.gov.br`) | talvez as estações da EPAGRI que não aparecem no serviço antigo |
+| 2 | ANA — `HidroWebService` (API nova, REST/OAuth) | séries históricas e telemétricas "adotadas" | **acesso já concedido em 08/09/2026** e em uso na VPS (`ana_hidroweb.py`); a telemetria das réguas da EPAGRI volta vazia | histórico; telemetria só com resposta da ANA |
 | 3 | CEMADEN — `resources.cemaden.gov.br/dados/327mi_24.json` | estações hidrológicas com `nivel`, `offset` e cotas de atenção, alerta e transbordamento | abre daqui; o projeto já lê esse endereço só para chuva | quase nada na bacia (ver §3) |
 | 4 | CEMADEN — PED (`sws.cemaden.gov.br/PED/api`) | API oficial com token (JWT), 12 requisições/min para usuário externo | **não abre daqui** | séries históricas de nível e chuva |
 | 5 | Open-Meteo | previsão de chuva por coordenada, sem chave | **não abre daqui** | previsão de chuva na bacia (contexto, nunca aviso) |
@@ -59,10 +59,12 @@ estações da EPAGRI aparecem em outro período ou só na API nova (item 2).
 
 ## 2. ANA — HidroWebService (API nova)
 
-Pedido de acesso por e-mail a `telemetria@ana.gov.br`, com nome, CPF/CNPJ e e-mail
-([página da ANA](https://www.snirh.gov.br/hidroweb/acesso-api)). A ANA descreve a API como REST com OAuth, e ela inclui
-"séries telemétricas adotadas". Pode ser o caminho para as réguas da EPAGRI que não aparecem no serviço antigo. Hoje é
-só hipótese: o pedido seria um e-mail novo e depende do Jefferson.
+**O Jefferson já tem acesso desde 08/09/2026** (e-mail da Telemetria/ANA). A API está em uso na VPS para séries
+históricas (`scripts/ana_hidroweb.py`, `docs/ANA-API-2026-09-08.md`). Lá ficou registrado que a rota telemétrica
+(`HidroinfoanaSerieTelemetricaAdotada`, v1 e v2) **devolveu zero registros** em onze chamadas para as réguas da EPAGRI,
+mesmo com o inventário da própria ANA dizendo que elas transmitem. O serviço antigo, hoje, confirma o mesmo quadro: só
+as estações das hidrelétricas têm dado recente. A pergunta continua em aberto, e é para a ANA (`hidro@ana.gov.br`):
+falta permissão na credencial, ou essas estações não passam por esse canal? É e-mail, e depende do Jefferson.
 
 ## 3. CEMADEN — o arquivo público das hidrológicas
 
@@ -86,7 +88,7 @@ pendente no pedido C24.
 ## 5. Decisões que ficam com o Jefferson
 
 1. Usar a ANA 83800010 como sinal independente de Blumenau, sem conferência ao centímetro.
-2. Pedir acesso ao HidroWebService (e-mail à ANA).
+2. Perguntar à ANA por que a telemetria das réguas da EPAGRI volta vazia (o acesso à API já existe desde 08/09).
 3. Previsão de chuva por Open-Meteo, a testar da VPS, como contexto e nunca como aviso.
 4. Chuva histórica pelo MERGE do CPTEC, para a análise das cheias.
 
