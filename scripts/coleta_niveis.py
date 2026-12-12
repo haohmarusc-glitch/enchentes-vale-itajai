@@ -176,12 +176,14 @@ def baixar_nivel_alertablu(leituras: list[dict]) -> list[dict]:
         from coleta_alertablu import URL, baixar, parse
         dados = baixar(URL)
     except Exception as e:
-        print(f"aviso: resgate de Blumenau pelo AlertaBlu falhou ({e}).", file=sys.stderr)
-        return []
+        # Decisão do Jefferson (12/12/2026): o AlertaBlu recusa acesso de fora do Brasil. Sem resposta dele, a
+        # PADKND entra SEM a conferência do dia, marcada — nunca quando ele respondeu e discordou.
+        print(f"aviso: resgate de Blumenau pelo AlertaBlu falhou ({e}); PADKND sem conferência.", file=sys.stderr)
+        return baixar_nivel_blumenau_5min(None, sem_conferencia=True)
     return parse(dados) + baixar_nivel_blumenau_5min(dados)
 
 
-def baixar_nivel_blumenau_5min(alertablu: dict) -> list[dict]:
+def baixar_nivel_blumenau_5min(alertablu: dict | None, sem_conferencia: bool = False) -> list[dict]:
     """A série de 5 min de Blumenau (PADKND, no portal da Defesa Civil de Itajaí).
 
     Só entra se bater com o AlertaBlu nas horas cheias em comum — a prova é
@@ -193,7 +195,7 @@ def baixar_nivel_blumenau_5min(alertablu: dict) -> list[dict]:
         from comum import baixar
 
         espera_turno()
-        return parse_blumenau(baixar(URL_BLUMENAU), alertablu)
+        return parse_blumenau(baixar(URL_BLUMENAU), alertablu, sem_conferencia=sem_conferencia)
     except Exception as e:
         print(f"aviso: Blumenau de 5 min (PADKND) não coletada ({e}).", file=sys.stderr)
         return []

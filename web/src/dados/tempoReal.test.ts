@@ -181,3 +181,18 @@ test('lê `codigo` da leitura quando o JSON o traz (rede estadual com cota próp
   assert.equal(estado.leituras.find((l) => l.cidade === 'ascurra')?.codigo,'DCSC-00003')
   assert.equal(estado.leituras.find((l) => l.cidade === 'itajai')?.codigo,undefined)
 })
+
+test('PADKND sem a conferência do AlertaBlu (12/12/2026): dá o nível e leva a marca para a tela', async () => {
+  const padknd = {
+    estacao: 'Blumenau (PADKND)', rio: 'itajai-acu', cidade: 'blumenau',
+    nivel_m: 2.16, medido_em: '2026-12-12T13:30:00', resgate_de: 'Blumenau', conferencia: 'sem_alertablu',
+  }
+  const estado = await estadoCom([padknd])
+  const l = leituraDaCidade(estado, 'itajai-acu', 'blumenau')
+  assert.equal(l!.nivel_m, 2.16)
+  assert.equal(l!.semConferencia, true)
+  const conferida = await estadoCom([{ ...padknd, conferencia: undefined }])
+  assert.equal(leituraDaCidade(conferida, 'itajai-acu', 'blumenau')!.semConferencia, undefined)
+  const outra = await estadoCom([{ ...padknd, conferencia: 'qualquer' }])
+  assert.equal(leituraDaCidade(outra, 'itajai-acu', 'blumenau')!.semConferencia, undefined)
+})

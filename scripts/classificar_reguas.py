@@ -81,7 +81,8 @@ PUBLICACOES_VALIDADAS: dict[str, dict] = {
         "publicacoes": {
             "Blumenau (AlertaBlu)": "o nível e a escala das cotas saem do mesmo nivel_oficial.json do AlertaBlu",
             "Blumenau (PADKND)": ("entra só quando bate com o AlertaBlu na mesma coleta "
-                                  "(coleta_itajai_portal.conferir_com_alertablu, 1 cm de folga)"),
+                                  "(coleta_itajai_portal.conferir_com_alertablu, 1 cm de folga); com o AlertaBlu "
+                                  "inalcançável, entra sem a conferência do dia, marcada (decisão de 12/12/2026)"),
         },
     },
 }

@@ -669,13 +669,20 @@ class TestBlumenauDe5MinutosNaColeta(unittest.TestCase):
         leituras = self._coletar(lambda url: self.alertablu, quebra)
         self.assertEqual([l["estacao"] for l in leituras], ["Blumenau (AlertaBlu)"])
 
-    def test_sem_alertablu_a_padknd_nao_entra(self):
+    def test_sem_alertablu_a_padknd_entra_marcada_sem_conferencia(self):
+        """Decisão do Jefferson (12/12/2026): o AlertaBlu recusa acesso de fora do Brasil. Sem resposta dele, a
+        PADKND entra sozinha, com `conferencia: "sem_alertablu"` para a tela dizer isso."""
         def quebra(url):
             raise OSError("AlertaBlu fora")
         pedidos = []
         leituras = self._coletar(quebra, lambda *a, **k: pedidos.append(a) or self.pagina)
-        self.assertEqual(leituras, [])
-        self.assertEqual(pedidos, [], "sem a prova, nem pede o portal")
+        self.assertEqual([(l["estacao"], l["resgate_de"], l.get("conferencia")) for l in leituras],
+                         [("Blumenau (PADKND)", "Blumenau", "sem_alertablu")])
+        self.assertEqual(len(pedidos), 1)
+
+    def test_com_alertablu_respondendo_a_padknd_nunca_sai_marcada(self):
+        leituras = self._coletar(lambda url: self.alertablu, lambda *a, **k: self.pagina)
+        self.assertTrue(all("conferencia" not in l for l in leituras))
 
 
 if __name__ == "__main__":

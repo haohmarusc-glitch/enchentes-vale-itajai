@@ -48,6 +48,11 @@ export interface LeituraAoVivo {
    * "várias réguas". O vigia já junta as duas por aqui (`resgate_de`).
    */
   resgateDe: string | null
+  /**
+   * A leitura entrou sem a conferência que a regra pede. Hoje só a PADKND de Blumenau, quando o AlertaBlu não
+   * responde (`conferencia: "sem_alertablu"`, decisão do Jefferson de 12/12/2026). A tela diz isso.
+   */
+  semConferencia?: boolean
 }
 
 /** Janelas de acumulado publicadas pela fonte. Ela NÃO publica 6 h. */
@@ -124,6 +129,7 @@ function leituraValida(bruta: unknown): LeituraAoVivo | null {
     nivel_m: nivel,
     medidoEm,
     resgateDe: typeof l.resgate_de === 'string' ? l.resgate_de : null,
+    ...(l.conferencia === 'sem_alertablu' ? { semConferencia: true } : {}),
   }
 }
 

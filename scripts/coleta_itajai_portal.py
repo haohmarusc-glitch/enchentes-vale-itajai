@@ -417,12 +417,20 @@ def conferir_com_alertablu(serie_12_h, niveis_alertablu, ultima: datetime) -> st
 
 
 def parse_blumenau(pagina: str, alertablu: dict | None,
-                   agora: datetime | None = None) -> list[dict]:
+                   agora: datetime | None = None, sem_conferencia: bool = False) -> list[dict]:
     """A leitura de 5 min da PADKND como publicação da régua de Blumenau.
 
     `alertablu` é o `nivel_oficial.json` já baixado. Sem ele não há prova, e a
-    PADKND não entra: o AlertaBlu horário segue sozinho, como antes."""
-    if not isinstance(alertablu, dict) or not alertablu.get("niveis"):
+    PADKND não entra: o AlertaBlu horário segue sozinho, como antes.
+
+    EXCEÇÃO (decisão do Jefferson, 12/12/2026): o AlertaBlu passou a recusar acesso de fora do Brasil (a VPS dá
+    tempo esgotado desde 11/12 ~11h; do celular, no Brasil, abre). Com `sem_conferencia=True` — só quando o AlertaBlu
+    NÃO RESPONDEU, nunca quando respondeu e discordou — a PADKND entra sem a conferência do dia, marcada
+    `conferencia: "sem_alertablu"`, e a tela diz isso. O portal a identifica como "Estação AlertaBlu PADKND", e ela
+    bateu com o AlertaBlu nas coletas até 11/12. Todos os outros portões continuam."""
+    if sem_conferencia:
+        alertablu = None
+    elif not isinstance(alertablu, dict) or not alertablu.get("niveis"):
         print("Blumenau (PADKND) recusada — sem a série do AlertaBlu para conferir a régua",
               file=sys.stderr)
         return []
@@ -456,10 +464,14 @@ def parse_blumenau(pagina: str, alertablu: dict | None,
         print(f"Blumenau (PADKND) recusada — carimbo {carimbo} está no futuro", file=sys.stderr)
         return []
 
-    motivo = conferir_com_alertablu(e.get("serie_12_h"), alertablu.get("niveis"), ultima)
-    if motivo is not None:
-        print(f"Blumenau (PADKND) recusada — {motivo}", file=sys.stderr)
-        return []
+    if not sem_conferencia:
+        motivo = conferir_com_alertablu(e.get("serie_12_h"), alertablu.get("niveis"), ultima)
+        if motivo is not None:
+            print(f"Blumenau (PADKND) recusada — {motivo}", file=sys.stderr)
+            return []
+    else:
+        print("Blumenau (PADKND) aceita SEM a conferência do AlertaBlu (AlertaBlu inalcançável; decisão de "
+              "12/12/2026)", file=sys.stderr)
 
     # REGRA 2: rio e cidade saem do cadastro da régua, não daqui.
     nossa = next((c for c in estacoes_tempo_real() if c.get("titulo") == REGUA_BLUMENAU), None)
@@ -474,6 +486,7 @@ def parse_blumenau(pagina: str, alertablu: dict | None,
         "nivel_m": float(nivel),
         "medido_em": medido_em,
         "resgate_de": REGUA_BLUMENAU,
+        **({"conferencia": "sem_alertablu"} if sem_conferencia else {}),
     }]
 
 

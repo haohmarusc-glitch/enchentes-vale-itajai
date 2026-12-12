@@ -19,10 +19,13 @@ class ConsultaBlumenau(unittest.TestCase):
         parse.assert_called_once_with({})
         self.assertEqual(primaria, original)
 
-    def test_falha_preserva_primaria(self):
+    def test_falha_preserva_primaria_e_pede_a_padknd_sem_conferencia(self):
+        """Decisão de 12/12/2026: AlertaBlu inalcançável -> a PADKND entra sem a conferência do dia, marcada."""
         primaria = [{"cidade": "blumenau", "nivel_m": 6.32}]
-        with patch("coleta_alertablu.baixar", side_effect=ConnectionError("indisponível")):
+        with patch("coleta_alertablu.baixar", side_effect=ConnectionError("indisponível")), \
+                patch("coleta_niveis.baixar_nivel_blumenau_5min", return_value=[]) as padknd:
             self.assertEqual(baixar_nivel_alertablu(primaria), [])
+        padknd.assert_called_once_with(None, sem_conferencia=True)
         self.assertEqual(primaria, [{"cidade": "blumenau", "nivel_m": 6.32}])
 
 
