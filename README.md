@@ -480,6 +480,13 @@ o projeto.
 
 ## Pendências
 
+- [ ] **AlertaBlu recusa acesso de fora do Brasil (12/12/2026); Blumenau pela PADKND sem conferência.** Desde 11/12
+  ~11h a VPS dá tempo esgotado em `defesacivil.blumenau.sc.gov.br` (o `nivel_oficial.json` abre no celular, no
+  Brasil), e Blumenau ficou cinza: a PADKND só entrava conferida contra o AlertaBlu. Decisão do Jefferson: com o
+  AlertaBlu inalcançável, a PADKND (portal da Defesa Civil de Itajaí, "Estação AlertaBlu PADKND") entra sem a
+  conferência do dia, marcada `conferencia: "sem_alertablu"`, e o cartão "Agora" avisa. Volta a conferir sozinha
+  quando o AlertaBlu responder. **Não contornar o bloqueio.** Em aberto: pedir liberação à Prefeitura ou uma
+  máquina de coleta no Brasil (resolveria também os avisos da Defesa Civil de SC).
 - [x] **Marégrafo de Itajaí (Cabeçudas Iate Clube) ligado ao site (decisão do Jefferson, 23/11/2026)**
   (`docs/MAREGRAFO-ITAJAI-2026-11-23.md`; aviso do Prof. Mauro, UNIVALI, 06/11). `coleta_maregrafo_itajai.py --publicar`
   roda a cada publicação e grava `ultimo_maregrafo_itajai.json`: nível no **zero da DHN** de 10 em 10 min (só com as

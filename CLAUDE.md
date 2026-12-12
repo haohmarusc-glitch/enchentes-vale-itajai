@@ -227,6 +227,10 @@ Os JSONs em `data/` são a **fonte de verdade**. O site lê deles; scripts escre
 - **Blumenau de 5 min (PADKND, portal de Itajaí `?municipio_id=3`):** publicação `Blumenau (PADKND)` com
   `resgate_de: "Blumenau"`. Só entra se bater, na mesma coleta, com o AlertaBlu nas horas cheias em comum
   (`coleta_itajai_portal.conferir_com_alertablu`). O título `Blumenau` é reservado ao repasse antigo 3 h atrasado.
+  **Exceção (decisão do Jefferson, 12/12/2026):** o AlertaBlu passou a recusar acesso de fora do Brasil (a VPS dá
+  tempo esgotado desde 11/12 ~11h; do celular, no Brasil, abre). Quando ele **não responde**, a PADKND entra sem a
+  conferência do dia, com `conferencia: "sem_alertablu"`, e o cartão "Agora" diz isso. Quando ele responde e
+  discorda, a PADKND continua recusada. Os outros portões (cidade da página, código, nível, horário) não mudam.
 - **`coletado_em` é UTC** (campo diferente, do momento da coleta) — não confundir os dois.
   Uma fonte de resgate (AlertaBlu) gravou UTC "para honrar o contrato" e leu o comentário do
   `coletado_em` por engano: o vigia passou a ver a leitura como 2h no futuro. Custou uma sessão.

@@ -275,6 +275,12 @@ export default function CartaoAgora({
         </p>
       ) : null}
       {c18 ? <p className={estilos.nota}>{c18.nome} · enquadramento C18, DCSC-00003</p> : null}
+      {leitura.semConferencia ? (
+        <p className={estilos.nota} data-sem-conferencia="">
+          Leitura da estação PADKND, publicada pelo portal da Defesa Civil de Itajaí, sem a conferência com o
+          AlertaBlu: o AlertaBlu não está respondendo a este site. Confira no AlertaBlu.
+        </p>
+      ) : null}
 
       {situacao ? (
         <p className={estilos.frase}>

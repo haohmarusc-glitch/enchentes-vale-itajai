@@ -541,6 +541,23 @@ class TestBlumenauDe5Minutos(unittest.TestCase):
             with self.subTest(alertablu=a):
                 self.assertEqual(parse_blumenau(self.pagina, a, self.AGORA_28), [])
 
+    def test_sem_conferencia_entra_marcada(self):
+        """Decisão de 12/12/2026: com o AlertaBlu inalcançável, a PADKND entra sem a conferência do dia."""
+        r = parse_blumenau(self.pagina, None, self.AGORA_28, sem_conferencia=True)
+        self.assertEqual(r, [{
+            "estacao": "Blumenau (PADKND)", "rio": "itajai-acu", "cidade": "blumenau",
+            "nivel_m": 3.2, "medido_em": "2026-09-28T00:05:00", "resgate_de": "Blumenau",
+            "conferencia": "sem_alertablu",
+        }])
+
+    def test_sem_conferencia_mantem_os_outros_portoes(self):
+        """Só a conferência sai: página de outra cidade, nível implausível e carimbo no futuro seguem recusados."""
+        outra = self.pagina.replace("&quot;municipioId&quot;:3", "&quot;municipioId&quot;:2")
+        self.assertNotEqual(outra, self.pagina)
+        self.assertEqual(parse_blumenau(outra, None, self.AGORA_28, sem_conferencia=True), [])
+        antes = datetime(2026, 9, 27, 12, 0, tzinfo=timezone.utc)  # a leitura de 03:05Z ficaria no futuro
+        self.assertEqual(parse_blumenau(self.pagina, None, antes, sem_conferencia=True), [])
+
     def test_poucos_pares_nao_provam(self):
         """A série da PADKND começa às 15:05Z; cortar o AlertaBlu às 16:00Z deixa
         uma hora cheia em comum — coincidência num rio parado, não prova."""
