@@ -989,7 +989,7 @@ Jefferson — (47) 98405-6082 · haohmarusc@gmail.com
 
 ---
 
-## C37 — Defesa Civil de SC: guia da API, faixa de inundação e fuso — ✅ ENVIADO em 20/11/2026 21h30 BRT para a Ouvidoria (Gmail, conversa `1a1fb829a4e7f51a`, para ouvidoria@defesacivil.sc.gov.br), por pedido do Jefferson
+## C37 — Defesa Civil de SC: guia da API, faixa de inundação e fuso — ✅ RESPONDIDO (guia recebido, 18/12/2026) · enviado em 20/11/2026 21h30 BRT para a Ouvidoria (Gmail, conversa `1a1fb829a4e7f51a`, para ouvidoria@defesacivil.sc.gov.br), por pedido do Jefferson
 
 **Origem.** Entre 17/11 10h31 e 20/11/2026, a API GraphQL de monitoramento.defesacivil.sc.gov.br passou a responder
 HTTP 400 `QUERY_NOT_ALLOWED` ("Use exatamente o texto das consultas do guia da API (docs/guia-da-api.md)") a toda
@@ -1050,4 +1050,31 @@ Se quiserem conhecer o projeto, basta me enviar um e-mail para cadastro.
 Atenciosamente,
 Jefferson — (47) 98405-6082 · haohmarusc@gmail.com
 
+
+**Resposta (registrada em 18/12/2026).** A Ouvidoria registrou o pedido e o transferiu ao e-SIC: atendimento
+nº **2026049897**, processo SGP-e **SDC 00006220/2026**. A GETIN/SDC respondeu com o **"DCSC Monitoramento - Guia da
+API"**, anexo HTML da peça "Resposta Ouvidoria" (página 4). Transcrição em `docs/GUIA-API-DCSC.md`. O texto da
+carta de resposta não foi transcrito aqui. O que o guia responde a cada pergunta:
+
+1. **Guia:** recebido. São só duas consultas, `Tags_data` e `Historic`, com o texto exato. Espaço, quebra de linha
+   e `__typename` não contam; campo a mais, a menos ou fora de ordem é recusado (`QUERY_NOT_ALLOWED`). Limites por
+   IP: 120 requisições por minuto, das quais no máximo 15 `historic`. `historic` só nos últimos 90 dias. Esquema
+   não publicado.
+2. **Faixa de inundação:** o guia **não traz `rio_alarmes`** nem outra consulta com a classificação. Na prática, a
+   resposta é que não há consulta permitida com a faixa estadual. Ituporanga, Lontras, Ibirama, Timbó, Trombudo
+   Central, Vidal Ramos e Botuverá seguem sem a indicação da Defesa Civil de SC. Perguntar de novo, só pela faixa,
+   é decisão do Jefferson; nada foi enviado.
+3. **Horário:** confirmado. `timestamp` (Tags_data) e `ts` (Historic) são hora de Brasília, sem fuso;
+   `proximaAtualizacaoEm` é UTC. Datas da `historic` em `AAAA-MM-DD HH:MM:SS` de Brasília ou ISO 8601.
+
+O guia também diz: `rio_nivel` é a cota arbitrária (zero da régua), ou a altimétrica quando a estação só tem esta;
+`cota_altimetrica_offset` liga as duas na `historic`. Nas barragens (DCSC-00038 Sul, 00040 Oeste, 00042 Norte),
+`capacidade` é em **hm³** e `nivel.percentual` é o **"nível do reservatório, em %"**. O Monitor hoje diz
+"Unidade não informada" e "Percentual de ocupação informado pela fonte"; mudar os dois textos é decisão do Jefferson
+(arquivos do Monitor, rótulo `monitor-autorizado`).
+
+**O que mudou no código (18/12/2026):** os coletores passaram a pedir só o texto do guia
+(`scripts/consultas_dcsc/`); a consulta do site, que tinha um campo a mais (`extravasor`), saiu. Os três pedidos
+recusados por ciclo do `coleta_nivel_sc.py` também saíram. O `baixar_historico_dcsc.py` espera 4,5 s entre
+`historic` (limite de 15 por minuto).
 ---

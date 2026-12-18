@@ -432,7 +432,7 @@ Cada tela de rio mostra (versão 2): a lista compacta das cidades, agrupada em c
 | Fonte | Uso | Observação |
 |---|---|---|
 | ANA / HidroWeb (SNIRH) | séries históricas de cota | API nova exige cadastro por e-mail (hidro@ana.gov.br) |
-| Defesa Civil SC — monitoramento.defesacivil.sc.gov.br | tempo real + histórico curto | GraphQL `historic` (MIN_10 / HOUR_1); janela móvel ~89 dias. Ascurra = DCSC-00003 (Ponte do Beber); Guabiruba = DCSC-00029 (zero local, **não** a cota ortométrica ~25 m dos boletins de Brusque). |
+| Defesa Civil SC — monitoramento.defesacivil.sc.gov.br | tempo real + histórico curto | Só as duas consultas do guia oficial, texto exato (`docs/GUIA-API-DCSC.md`, `scripts/consultas_dcsc/`); 120 pedidos/min e 15 `historic`/min por IP; `historic` nos últimos 90 dias; sem `rio_alarmes`. Ascurra = DCSC-00003 (Ponte do Beber); Guabiruba = DCSC-00029 (zero local, **não** a cota ortométrica ~25 m dos boletins de Brusque). |
 | AlertaBlu (Blumenau) | tempo real + cotas de ruas | |
 | Defesa Civil de Itajaí | tempo real Açu, Mirim e ribeirões | |
 | CEOPS/FURB (ceops.furb.br) | acervo histórico de picos | centro desativado em 2022; só acervo |

@@ -1,30 +1,28 @@
 #!/usr/bin/env python3
-"""A consulta `Tags_data` que o próprio mapa da Defesa Civil de SC usa — a única que a API aceita hoje.
+"""As duas consultas que a API da Defesa Civil de SC aceita, com o texto exato do guia oficial.
 
 O QUE MUDOU (descoberto em 20/11/2026): entre 17/11/2026 10h31 e 20/11, a API GraphQL de
-monitoramento.defesacivil.sc.gov.br passou a recusar TODA consulta `Tags_data` que não seja o texto
-de uma lista fechada:
+monitoramento.defesacivil.sc.gov.br passou a recusar toda consulta que não seja o texto de uma lista
+fechada (HTTP 400 `QUERY_NOT_ALLOWED`, "Use exatamente o texto das consultas do guia da API"). Até
+achar o guia, usamos o texto da consulta que o mapa público deles faz (copiado do JavaScript do site).
 
-    HTTP 400 {"errors":[{"message":"Consulta não permitida. Use exatamente o texto das consultas
-    do guia da API (docs/guia-da-api.md).","extensions":{"code":"QUERY_NOT_ALLOWED"}}]}
+O GUIA (18/12/2026): a GETIN/SDC mandou o "DCSC Monitoramento - Guia da API" em resposta ao
+atendimento de Ouvidoria nº 2026049897 (o C37; processo SGP-e SDC 00006220/2026). Transcrição em
+`docs/GUIA-API-DCSC.md`. O que ele fixa:
 
-As três consultas do `coleta_nivel_sc.py`, a da chuva e a do `gaspar_estadual.py` caíram juntas. O
-`ultimo_nivel_sc.json` ficou parado em 17/11 10h31, e Brusque, Ascurra e Rio dos Cedros (que só têm
-leitura pela rede estadual) ficaram cinza no site, como manda a regra para leitura antiga.
+- só duas consultas, `Tags_data` e `Historic`, com o texto do guia campo a campo. Espaço, quebra de
+  linha e `__typename` não contam; tirar, acrescentar ou trocar a ordem de um campo faz recusar;
+- até 120 requisições por minuto por IP, das quais no máximo 15 `historic`;
+- `historic` só nos últimos 90 dias; datas em hora de Brasília (`AAAA-MM-DD HH:MM:SS`) ou ISO 8601;
+- `timestamp` (tags_data) e `ts` (historic) em hora de Brasília, SEM fuso; `proximaAtualizacaoEm`
+  em UTC;
+- a `Tags_data` NÃO traz `rio_alarmes`. A faixa estadual (classificação da DCSC por estação) não se
+  lê por esta API: a classificação estadual sai `indisponivel`, com o motivo, e nunca é inventada.
 
-O "guia da API" citado na mensagem não está publicado em lugar que tenhamos achado. A consulta que o
-mapa público deles faz ao abrir — no arquivo JavaScript que o próprio site serve — é aceita, e o
-`Historic` (série) continua aceito do jeito que já pedíamos. O servidor ignora diferença de espaços;
-o que conta são os campos.
-
-POR QUE ISTO É LEGÍTIMO: é a própria API dizendo qual texto usar, e usamos exatamente o texto que o
-site deles manda, com o User-Agent do projeto e o mesmo ritmo de sempre. Nada aqui contorna bloqueio:
-não pedimos campo que a lista recusa. Em particular, `rio_alarmes` (a faixa estadual) NÃO está nesta
-consulta — enquanto só ela for aceita, a classificação estadual sai `indisponivel`, com o motivo.
-
-O texto fica num arquivo próprio, copiado sem mudança (`consultas_dcsc/tags_data_do_site.graphql`).
-Se a DCSC trocar o site e a consulta, a recusa volta a aparecer no log e no `consulta.motivo`; aí se
-copia o texto novo do arquivo JavaScript atual — nunca se monta à mão.
+Os textos ficam em arquivos próprios, copiados sem mudança do anexo HTML do guia
+(`consultas_dcsc/tags_data_do_guia.graphql` e `historic_do_guia.graphql`). A consulta do site, que
+tinha um campo a mais (`barramento.nivel.extravasor`), saiu: era aceita em 18/12/2026, mas o
+contrato escrito é o guia. Se a DCSC trocar o guia, copia-se o texto novo — nunca se monta à mão.
 """
 from __future__ import annotations
 
@@ -32,13 +30,26 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable
 
-ARQUIVO = Path(__file__).resolve().parent / "consultas_dcsc" / "tags_data_do_site.graphql"
+PASTA = Path(__file__).resolve().parent / "consultas_dcsc"
+ARQUIVO = PASTA / "tags_data_do_guia.graphql"
+ARQUIVO_HISTORIC = PASTA / "historic_do_guia.graphql"
 
-#: Onde o texto foi copiado, e quando. O nome do arquivo JavaScript muda a cada versão do site.
-ORIGEM = "https://monitoramento.defesacivil.sc.gov.br/assets/U7pWP52Ug3.js"
-COPIADA_EM = "2026-11-20"
+#: De onde veio o texto, e quando.
+ORIGEM = ("DCSC Monitoramento - Guia da API, anexo da resposta da GETIN/SDC ao atendimento de "
+          "Ouvidoria nº 2026049897 (SGP-e SDC 00006220/2026)")
+RECEBIDO_EM = "2026-12-18"
 
-TAGS_DATA_DO_SITE: str = ARQUIVO.read_text(encoding="utf-8")
+TAGS_DATA_DO_GUIA: str = ARQUIVO.read_text(encoding="utf-8")
+HISTORIC_DO_GUIA: str = ARQUIVO_HISTORIC.read_text(encoding="utf-8")
+
+#: Limites do guia, por IP. `historic` tem o seu, dentro dos 120.
+REQUISICOES_POR_MINUTO = 120
+HISTORIC_POR_MINUTO = 15
+HISTORIC_DIAS = 90
+
+#: O que vai para `consulta.motivo` e, daí, para o motivo da classificação estadual indisponível.
+MOTIVO_SEM_ALARMES = ("a consulta do guia da API da Defesa Civil de SC (a única Tags_data aceita) "
+                      "não traz rio_alarmes")
 
 
 #: Hora de Brasília (sem horário de verão desde 2019).
@@ -103,18 +114,14 @@ def estacoes(j: dict) -> list[dict]:
     return (((j.get("data") or {}).get("tags_data") or {}).get("qualle_meteorologia") or [])
 
 
-def tags_data(pedir: Callable[[str], dict], propria: str) -> tuple[list[dict], dict[str, Any]]:
-    """Tenta a consulta `propria` (menor); se a API recusar, a do site. Devolve (estações, consulta).
+def tags_data(pedir: Callable[[str], dict]) -> tuple[list[dict], dict[str, Any]]:
+    """Pede a `Tags_data` do guia. Devolve (estações, consulta).
 
-    `pedir(query) -> corpo JSON` faz o POST (e levanta em erro HTTP). `consulta` diz qual texto
-    respondeu e, quando foi o do site, a recusa real da própria — para o log não esconder a mudança.
+    `pedir(query) -> corpo JSON` faz o POST (e levanta em erro HTTP). `consulta` diz o texto usado e por
+    que não há faixa estadual — o motor e o site não dizem "a DCSC não publicou" quando não houve leitura.
     """
     try:
-        return estacoes(pedir(propria)), {"degrau": "propria", "motivo": None}
-    except Exception as e:  # noqa: BLE001 — a recusa é dado: vai para o motivo
-        recusa = mensagem(e)
-    try:
-        lista = estacoes(pedir(TAGS_DATA_DO_SITE))
+        lista = estacoes(pedir(TAGS_DATA_DO_GUIA))
     except Exception as e:  # noqa: BLE001
-        raise RuntimeError(f"consulta recusada: própria ({recusa}); do site ({mensagem(e)})") from e
-    return lista, {"degrau": "site", "motivo": f"consulta própria recusada: {recusa}"}
+        raise RuntimeError(f"consulta do guia recusada: {mensagem(e)}") from e
+    return lista, {"degrau": "guia", "motivo": MOTIVO_SEM_ALARMES}

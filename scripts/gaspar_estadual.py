@@ -61,6 +61,7 @@ from datetime import datetime, timezone
 from typing import Any
 
 from comum import DADOS, USER_AGENT, espera_turno
+from consulta_dcsc_site import TAGS_DATA_DO_GUIA
 
 URL = "https://monitoramento.defesacivil.sc.gov.br/graphql"
 CLIENTE = "secretaria-de-defesa-civil"
@@ -125,10 +126,9 @@ JANELA_MAXIMA_MIN = 30
 #: Como a tabela do município chama a régua do rio, em `ultimo_gaspar.json`.
 ROTULO_MUNICIPIO = "Rio Itajaí Açu Gaspar"
 
-Q_TAGS = """query Tags_data { tags_data(clients: ["%s"]) { qualle_meteorologia {
-  codigo name { general local } timestamp
-  data { rio { rio_nivel { value } rio_nivel_tendencia { value } }
-         chuva { acumulado { h024 { value } } } } } } }""" % CLIENTE
+#: A `Tags_data` do guia da API (`consulta_dcsc_site.py`), a única que a DCSC aceita desde ~17/11/2026.
+#: Traz `rio_nivel`, `rio_nivel_tendencia` e `chuva.acumulado.h024`, que é o que se lê aqui.
+Q_TAGS = TAGS_DATA_DO_GUIA
 
 
 def consultar(transporte=None) -> Any:
@@ -148,11 +148,7 @@ def consultar(transporte=None) -> Any:
             timeout=60,
         ))
 
-    # Desde ~17/11/2026 a API só aceita uma lista fechada de consultas: se recusar a `Q_TAGS`, vai o
-    # texto exato da consulta do site da DCSC (`consulta_dcsc_site.py`), que traz os mesmos campos.
-    estacoes, consulta = tags_data(pedir, Q_TAGS)
-    if consulta["motivo"]:
-        print(f"aviso: {consulta['motivo']}; usada a consulta do site da DCSC", file=sys.stderr)
+    estacoes, _ = tags_data(pedir)
     return {"data": {"tags_data": {"qualle_meteorologia": estacoes}}}
 
 

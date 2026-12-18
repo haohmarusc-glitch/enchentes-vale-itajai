@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Testes da consulta do site da DCSC (`consulta_dcsc_site.py`) — a única `Tags_data` aceita desde ~17/11/2026.
+"""Testes das consultas do guia da API da DCSC (`consulta_dcsc_site.py`) — as únicas aceitas desde ~17/11/2026.
 
     python3 scripts/teste_consulta_dcsc_site.py
 """
@@ -14,19 +14,21 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 import consulta_dcsc_site as c
 
-FECHADA = [{"message": "Consulta não permitida. Use exatamente o texto das consultas do guia da API "
-                       "(docs/guia-da-api.md).", "extensions": {"code": "QUERY_NOT_ALLOWED"}}]
+FECHADA = [{"message": "Consulta não permitida. Use exatamente o texto das consultas do guia da API.",
+            "extensions": {"code": "QUERY_NOT_ALLOWED"}}]
+HASH_TAGS = "6162a73452b3bff3e6ce63667fb0af39b190ae4638c20cd880473a9e8503c052"
+HASH_HISTORIC = "1d4be1a8331af38f75cd1844143beb348cde0c45c39b872f2dfee669320a1cfb"
 OK = {"data": {"tags_data": {"qualle_meteorologia": [{"codigo": "DCSC-00019"}]}}}
 
 
-class TextoDoSite(unittest.TestCase):
-    def test_o_texto_e_o_copiado_do_site_sem_mudanca(self):
-        """Montar à mão já deu 400 uma vez (armadilha 9). Trocar o texto exige copiar de novo do site."""
-        self.assertEqual(hashlib.sha256(c.ARQUIVO.read_bytes()).hexdigest(),
-                         "e123cda79a4e3f228c42dc9f16dc302b62c123a96170d370805cedae0b999cec")
+class TextoDoGuia(unittest.TestCase):
+    def test_os_textos_sao_os_do_guia_sem_mudanca(self):
+        """Montar à mão já deu 400 (armadilha 9). Trocar o texto exige copiar de novo do guia."""
+        self.assertEqual(hashlib.sha256(c.ARQUIVO.read_bytes()).hexdigest(), HASH_TAGS)
+        self.assertEqual(hashlib.sha256(c.ARQUIVO_HISTORIC.read_bytes()).hexdigest(), HASH_HISTORIC)
 
     def test_traz_o_que_os_coletores_leem(self):
-        plano = re.sub(r"\s+", " ", c.TAGS_DATA_DO_SITE)
+        plano = re.sub(r"\s+", " ", c.TAGS_DATA_DO_GUIA)
         for campo in ("codigo", "name { prefix general local }", "timestamp", "type",
                       "rio_nivel { value", "rio_nivel_tendencia { value", "rio_nome { value }",
                       "rio_area_drenagem { value }", "h024 { value", "h168 { value", "h001 { value",
@@ -35,31 +37,42 @@ class TextoDoSite(unittest.TestCase):
         self.assertIn('clients: ["secretaria-de-defesa-civil"]', plano)
 
     def test_nao_traz_rio_alarmes(self):
-        """Enquanto só ela passa, a faixa estadual sai `indisponivel` — nunca inventada."""
-        self.assertNotIn("rio_alarmes", c.TAGS_DATA_DO_SITE)
+        """A faixa estadual sai `indisponivel` — nunca inventada."""
+        self.assertNotIn("rio_alarmes", c.TAGS_DATA_DO_GUIA)
+        self.assertIn("rio_alarmes", c.MOTIVO_SEM_ALARMES)
+
+    def test_ordem_de_senstermica_h168_e_a_do_guia(self):
+        """O guia avisa: em `senstermica.historico.h168` a ordem é máxima, mínima, média — e a ordem conta."""
+        plano = re.sub(r"\s+", " ", c.TAGS_DATA_DO_GUIA)
+        trecho = plano[plano.index("senstermica"):plano.index("temperatura")]
+        self.assertIn("h168 { maxima { value } minima { value } media { value } }", trecho)
+
+    def test_historic_tem_os_valores_que_mudam_so_em_variaveis(self):
+        plano = re.sub(r"\s+", " ", c.HISTORIC_DO_GUIA)
+        for var in ("$stationCode", "$startDate", "$endDate", "$interval"):
+            self.assertIn(var, plano)
+        self.assertIn("opts: { ordenacao: ASC }", plano)
 
 
-class Escada(unittest.TestCase):
-    def test_usa_a_propria_quando_aceita(self):
+class Pedido(unittest.TestCase):
+    def test_pede_o_texto_do_guia_uma_vez(self):
         pedir = unittest.mock.Mock(return_value=OK)
-        est, consulta = c.tags_data(pedir, "query curta")
+        est, consulta = c.tags_data(pedir)
         self.assertEqual(est, [{"codigo": "DCSC-00019"}])
-        self.assertEqual(consulta, {"degrau": "propria", "motivo": None})
-        pedir.assert_called_once_with("query curta")
+        pedir.assert_called_once_with(c.TAGS_DATA_DO_GUIA)
+        self.assertEqual(consulta, {"degrau": "guia", "motivo": c.MOTIVO_SEM_ALARMES})
 
-    def test_lista_fechada_cai_para_o_texto_do_site_e_guarda_a_recusa(self):
-        pedir = unittest.mock.Mock(side_effect=[{"errors": FECHADA}, OK])
-        est, consulta = c.tags_data(pedir, "query curta")
-        self.assertEqual(est, [{"codigo": "DCSC-00019"}])
-        self.assertEqual(pedir.call_args_list[1].args[0], c.TAGS_DATA_DO_SITE)
-        self.assertEqual(consulta["degrau"], "site")
-        self.assertIn("Consulta não permitida", consulta["motivo"])
-
-    def test_as_duas_recusadas_levanta_com_as_duas_mensagens(self):
-        pedir = unittest.mock.Mock(side_effect=[{"errors": FECHADA}, RuntimeError("timeout")])
+    def test_recusa_levanta_com_a_mensagem_da_api(self):
+        pedir = unittest.mock.Mock(return_value={"errors": FECHADA})
         with self.assertRaises(RuntimeError) as ctx:
-            c.tags_data(pedir, "query curta")
+            c.tags_data(pedir)
         self.assertIn("Consulta não permitida", str(ctx.exception))
+        pedir.assert_called_once()
+
+    def test_erro_de_rede_levanta(self):
+        pedir = unittest.mock.Mock(side_effect=RuntimeError("timeout"))
+        with self.assertRaises(RuntimeError) as ctx:
+            c.tags_data(pedir)
         self.assertIn("timeout", str(ctx.exception))
 
 

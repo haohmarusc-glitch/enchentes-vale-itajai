@@ -33,6 +33,8 @@ on:
     paths:
       - .github/workflows/acumular-historico-dcsc.yml
       - scripts/baixar_historico_dcsc.py
+      - scripts/consulta_dcsc_site.py
+      - scripts/consultas_dcsc/**
 
 permissions:
   contents: write   # acrescentar ao branch historico-dcsc

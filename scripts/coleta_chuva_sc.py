@@ -58,10 +58,6 @@ from comum import DADOS, USER_AGENT, espera_turno
 GRAPHQL = "https://monitoramento.defesacivil.sc.gov.br/graphql"
 CLIENTE = "secretaria-de-defesa-civil"
 
-CONSULTA = """query Tags_data { tags_data(clients: ["%s"]) { qualle_meteorologia {
-  codigo name { prefix general local } timestamp
-  position { bacia }
-  data { chuva { acumulado { h001 { value } h012 { value } h024 { value } } } } } } }""" % CLIENTE
 
 #: Fuso das medições no resto do projeto: `medido_em` é hora de Brasília SEM
 #: fuso, e o GraphQL devolve UTC com fuso. Converter errado desloca a idade de
@@ -179,9 +175,9 @@ def converter(estacoes: list[dict]) -> tuple[list[dict], list[str]]:
 
 
 def baixar_estacoes() -> list[dict]:
-    """A `CONSULTA` curta; se a API recusar (lista fechada desde ~17/11/2026), o texto exato da do site.
+    """A `Tags_data` do guia da API (`consulta_dcsc_site.py`), a única aceita desde ~17/11/2026.
 
-    A do site também pede o nível do rio. Não importa: `converter` nunca o lê (teste
+    Ela também traz o nível do rio. Não importa: `converter` nunca o lê (teste
     `test_a_leitura_nao_carrega_nivel`).
     """
     import requests
@@ -193,9 +189,7 @@ def baixar_estacoes() -> list[dict]:
         return corpo(requests.post(GRAPHQL, json={"query": query, "operationName": "Tags_data"},
                                    headers={"User-Agent": USER_AGENT}, timeout=60))
 
-    estacoes, consulta = tags_data(pedir, CONSULTA)
-    if consulta["motivo"]:
-        print(f"aviso: {consulta['motivo']}; usada a consulta do site da DCSC", file=sys.stderr)
+    estacoes, _ = tags_data(pedir)
     return estacoes
 
 
