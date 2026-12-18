@@ -158,8 +158,12 @@ export function textoPercentual(p: number): string {
   return `${numero(p, p < 10 ? 1 : 0)} %`
 }
 
-/** Rótulo do percentual: o nome é de ocupação, nunca "volume útil" (a fonte não define o denominador assim). */
-export const ROTULO_PERCENTUAL = 'Percentual de ocupação informado pela fonte'
+/**
+ * Rótulo do percentual, com o nome que a Defesa Civil de SC dá ao campo no guia da API (18/12/2026,
+ * `docs/GUIA-API-DCSC.md`): `nivel.percentual`, "Nível do reservatório, em %". A Asthon publica o mesmo
+ * número (`percent_use`). Nunca "volume útil" nem "ocupação": não é assim que a fonte o define.
+ */
+export const ROTULO_PERCENTUAL = 'Nível do reservatório, em %'
 
 /** Uma linha do painel da barragem. `valor` null = "não informado". */
 export interface LinhaDaBarragem {
@@ -195,9 +199,8 @@ export function fichaDaBarragem(b: BarragemNoMapa): { situacao: string; linhas: 
     ? {
         rotulo: ROTULO_PERCENTUAL,
         valor: textoPercentual(b.percentUso),
-        nota: 'Corresponde à capacidade atual dividida pela máxima, as duas publicadas pela fonte' +
-          (b.percentDivergenciaPp ? ` (diferença de ${numero(Math.abs(b.percentDivergenciaPp), 2)} ponto percentual)` : '') +
-          (b.percentUso > 100 ? '. Acima de 100 %: acima da capacidade máxima publicada.' : '.'),
+        nota: 'Como a Defesa Civil de SC define no guia da API. Escala informativa, sem faixas oficiais' +
+          (b.percentUso > 100 ? '. Acima de 100 %: acima do máximo publicado pela fonte.' : '.'),
       }
     : {
         rotulo: ROTULO_PERCENTUAL,
@@ -207,8 +210,9 @@ export function fichaDaBarragem(b: BarragemNoMapa): { situacao: string; linhas: 
   const capacidade: LinhaDaBarragem = b.capacidadeAtual != null && b.capacidadeMaxima != null
     ? {
         rotulo: 'Capacidade atual / máxima',
-        valor: `${numero(b.capacidadeAtual, 1)} de ${numero(b.capacidadeMaxima, 1)}`,
-        nota: 'Unidade não informada.',
+        valor: `${numero(b.capacidadeAtual, 1)} de ${numero(b.capacidadeMaxima, 1)} hm³`,
+        nota: 'Volume armazenado e volume máximo do reservatório, em hm³ (1 hm³ = 1 milhão de m³), ' +
+          'como a Defesa Civil de SC define no guia da API.',
       }
     : { rotulo: 'Capacidade atual / máxima', valor: null }
   return {

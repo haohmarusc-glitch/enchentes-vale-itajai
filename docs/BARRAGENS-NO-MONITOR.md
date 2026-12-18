@@ -3,6 +3,12 @@
 Entrega 2 do pedido "Monitor: Ituporanga e barragens" (07/10/2026). A entrega 1, sobre o vínculo entre traçado,
 cidade e régua, está em `docs/VINCULOS-DOS-TRACADOS.md`.
 
+> **Atualização de 18/12/2026 (decisão do Jefferson, com `monitor-autorizado`).** Os nomes passaram a ser os do guia
+> da API da Defesa Civil de SC (`docs/GUIA-API-DCSC.md`), que publica os mesmos números da Asthon. O percentual virou
+> **"Nível do reservatório, em %"** no painel, no cartão ("nível do reservatório, em %: X%"), no chat ("X% de nível do
+> reservatório, como a fonte publica") e no Monitor (interruptor "Barragens: nível em %" e legenda). A capacidade
+> saiu em **hm³**. As tabelas abaixo guardam os textos de 07/10/2026; ver as pendências 2 e 3.
+
 ## O que mudou
 
 | Antes | Agora |
@@ -33,10 +39,10 @@ de 07/10/2026 20:08 (Brasília).
 | Zero da régua | 339 m | 370 m | — | na nota do nível |
 | Altitude da superfície (`altitude_montante_m`) | 347,93 m | 390,52 m | — | na nota do nível, em metros acima do nível do mar |
 | Coerência régua = altitude − zero | exata | exata | — | condição para mostrar o nível |
-| `percent_use` | 4,40 % | 25,09 % | — | "Percentual de ocupação informado pela fonte" |
+| `percent_use` | 4,40 % | 25,09 % | — | "Nível do reservatório, em %" (nome do guia da API da DCSC, 18/12/2026; antes "Percentual de ocupação informado pela fonte") |
 | Definição do percentual | a fonte **não define** | idem | — | nota: "Corresponde à capacidade atual dividida pela máxima, as duas publicadas pela fonte". Nunca "volume útil" |
 | atual ÷ máxima × 100 | 4,40 (diferença 0,00 pp) | 25,00 (diferença 0,09 pp) | — | a nota traz a diferença em pp quando ela não é zero |
-| Capacidade atual / máxima | 4,40 / 99,96 | 26,01 / 104,03 | — | "Capacidade atual / máxima", com "Unidade não informada" (nada de m³ presumido) |
+| Capacidade atual / máxima | 4,40 / 99,96 | 26,01 / 104,03 | — | "Capacidade atual / máxima" em **hm³** (guia da API da DCSC, 18/12/2026; antes "Unidade não informada") |
 | Vazão de entrada | não publicada | não publicada | — | "Não publicadas" |
 | Vazão de saída | não publicada (`vertido_bruto` = 0 com 12 comportas abertas: **não é** vazão) | idem | — | "Não publicadas" (nunca zero) |
 | Nível a jusante (`jusante_m`) | 5,12 | 141,54 | — | "Sem referência da medição", sem o número, com a nota de que ele não é usado para classificar o rio (as duas grandezas não batem entre si) |
@@ -46,8 +52,8 @@ de 07/10/2026 20:08 (Brasília).
 
 **Pendências de dados**, que não se resolvem no código:
 1. **Barragem Norte:** nenhuma fonte pública conhecida publica comportas ou armazenamento.
-2. **Unidade da capacidade:** as pistas da Oeste (99,3 / 99,96 / 100 hm³) estão no prompt de pesquisa (`docs/PICOS-FALTANTES.md` §16), mas sem original. O painel não escreve unidade até a fonte dizer.
-3. **Definição do percentual:** a coincidência com atual ÷ máxima não prova que seja "volume útil". O nome na tela é "percentual informado pela fonte".
+2. ~~**Unidade da capacidade.**~~ **Resolvida em 18/12/2026.** O guia da API da Defesa Civil de SC (`docs/GUIA-API-DCSC.md`, resposta ao C37) diz que `capacidade.atual` / `capacidade.maxima` são volume armazenado e volume máximo, em **hm³**. A DCSC e a Asthon publicam o mesmo dado: na coleta de 18/12/2026 20h05, a capacidade atual da Oeste veio `0,016358690140844186` nas duas, com as mesmas máximas (99,96 e 104,03) e as mesmas cotas de montante e jusante. O painel escreve hm³ (decisão do Jefferson).
+3. ~~**Definição do percentual.**~~ **Resolvida em 18/12/2026.** O guia chama o campo de **"Nível do reservatório, em %"** (`nivel.percentual`). Esse é o nome na tela e no chat. A nota "corresponde à capacidade atual dividida pela máxima" saiu: era uma inferência nossa, e o guia não define o percentual assim.
 4. **Vazão:** o JICA já apontava que a operadora não publica vazão de saída.
 5. **`jusante_m`:** sem referência. Fica guardado no arquivo e fora da tela.
 6. **Polígonos dos reservatórios:** não existe geometria em `data/rios/` nem em outro arquivo do repositório. Pela regra do pedido, nada de polígono aproximado por buffer do rio. Ficam **marcador + painel** até haver geometria confiável (por exemplo, o contorno oficial do lago, com fonte).

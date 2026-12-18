@@ -1580,7 +1580,7 @@ export default function MonitorBacia({ municipal = false }: { municipal?: boolea
                 operacionais oficiais; não é grau de cheia e não pinta o rio. */}
             <li>
               <span className={estilos.amostra} style={{ background: `linear-gradient(90deg, ${AZUL_CHEIO} 60%, ${AZUL_VAZIO} 60%)` }} />
-              Barragem: ocupação informada pela fonte — escala informativa, sem faixas oficiais; não é faixa de cheia
+              Barragem: nível do reservatório, em %, informado pela fonte — escala informativa, sem faixas oficiais; não é faixa de cheia
             </li>
             {/* A Norte não está na fonte e o cadastro não tem coordenada dela: sem marcador, só esta linha. */}
             <li>
@@ -1878,7 +1878,7 @@ export default function MonitorBacia({ municipal = false }: { municipal?: boolea
                 <svg viewBox="0 0 24 24" width="22" height="22"><rect x="3" y="6" width="18" height="7" rx="1" fill="none" stroke="currentColor" strokeWidth="2" /><rect x="3" y="16" width="11" height="3" fill="currentColor" /><rect x="3" y="16" width="18" height="3" fill="none" stroke="currentColor" strokeWidth="1" /></svg>
               </span>
               <label className={estilos.textoCamada} htmlFor="interruptor-armazenamento">
-                <strong>Barragens: ocupação</strong>
+                <strong>Barragens: nível em %</strong>
                 <small>Escala informativa, em azul, sem faixas oficiais; toque na barragem para os detalhes</small>
               </label>
               <input id="interruptor-armazenamento" className={estilos.interruptor} type="checkbox" role="switch" checked={mostrarArmazenamento} onChange={(e) => setMostrarArmazenamento(e.target.checked)} />
@@ -2285,7 +2285,7 @@ export default function MonitorBacia({ municipal = false }: { municipal?: boolea
                 ))}
               </dl>
               <p className={estilos.painelRessalva}>
-                Situação da barragem, separada da faixa de cheia das cidades. A ocupação, o nível e as comportas não
+                Situação da barragem, separada da faixa de cheia das cidades. O nível do reservatório, em % e na régua, e as comportas não
                 mudam a cor do rio a jusante: ela segue a régua de cada trecho e as cotas compatíveis com ela.
               </p>
               <button type="button" className={estilos.botaoMais} aria-expanded={barragemExpandida} onClick={() => setBarragemExpandida((v) => !v)}>
