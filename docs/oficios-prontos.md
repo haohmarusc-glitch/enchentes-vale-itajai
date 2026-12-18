@@ -1136,18 +1136,18 @@ Jefferson — (47) 98405-6082 · haohmarusc@gmail.com
   referência de régua validada"; a tabela atende às duas coisas, mas mudar a regra é decisão do Jefferson.
 - Com a opção 2, nada muda no código além de voltar a pedir o campo; o motor já sabe ler `rio_alarmes`.
 
-### C39 a C45 — Os sete lembretes municipais (rascunhos no Gmail, NÃO enviados, 18/12/2026)
+### C39 a C45 — Os sete lembretes municipais — ✅ ENVIADOS em 18/12/2026, por pedido do Jefferson ("Pode enviar os sete")
 
-Cada um vai como resposta na conversa já aberta, com uma ou duas perguntas.
+Cada um foi como resposta na conversa já aberta, com uma ou duas perguntas, com o texto do rascunho sem alteração.
 
-| Cidade | Para | Rascunho | O que pergunta |
+| Cidade | Para | Mensagem enviada (Gmail) | O que pergunta |
 |---|---|---|---|
-| Ibirama | defesacivil@ibirama.sc.gov.br | `r5584517269818185156` | O PLAMCON 2026 já foi homologado? Qual é a tabela? |
-| Vidal Ramos | defesacivil@vidalramos.sc.gov.br | `r-1450974926491846202` | Os 3,00 m de atenção são na DCSC-00024? Quais são alerta e emergência? |
-| Lontras | gabinete@lontras.sc.gov.br (encaminhar) | `r-2822609666295106532` | A régua é a DCSC-00032? Quais são as faixas? |
-| Botuverá | defesacivil@botuvera.sc.gov.br | `r1113442314167297129` | A tabela do Decreto 3.651/2026 é lida na DCSC-00018? |
-| Timbó | defesacivil@timbo.sc.gov.br | `r5557330014824678292` | A escala 2,00 / 3,00 / 4,29 / 4,30 na DCSC-00023 está vigente? |
-| Trombudo Central | defesacivil@trombudocentral.sc.gov.br | `r1502213502572869935` | Quais são as faixas e em qual régua (DCSC-00035 ou municipal)? |
-| Ituporanga | dcituporanga@gmail.com | `r-5917062461570097446` | A classificação do Centro usa 1,4 / 1,9 / 2,6 m, na própria régua do Centro? |
+| Ibirama | defesacivil@ibirama.sc.gov.br | `1a28b7e7819f7919` | O PLAMCON 2026 já foi homologado? Qual é a tabela? |
+| Vidal Ramos | defesacivil@vidalramos.sc.gov.br | `1a28b7f99f99d900` | Os 3,00 m de atenção são na DCSC-00024? Quais são alerta e emergência? |
+| Lontras | gabinete@lontras.sc.gov.br (encaminhar) | `1a28b7fb4426e271` | A régua é a DCSC-00032? Quais são as faixas? |
+| Botuverá | defesacivil@botuvera.sc.gov.br | `1a28b7fc4711c088` | A tabela do Decreto 3.651/2026 é lida na DCSC-00018? |
+| Timbó | defesacivil@timbo.sc.gov.br | `1a28b7fd35df2f75` | A escala 2,00 / 3,00 / 4,29 / 4,30 na DCSC-00023 está vigente? |
+| Trombudo Central | defesacivil@trombudocentral.sc.gov.br | `1a28b7fdcc2c8d53` | Quais são as faixas e em qual régua (DCSC-00035 ou municipal)? |
+| Ituporanga | dcituporanga@gmail.com | `1a28b7feb98b296a` | A classificação do Centro usa 1,4 / 1,9 / 2,6 m, na própria régua do Centro? |
 
 Só Ibirama respondeu às mensagens anteriores (05/10/2026). As outras seis estão sem resposta desde setembro ou outubro.
