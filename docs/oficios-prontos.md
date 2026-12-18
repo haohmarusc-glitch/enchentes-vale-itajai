@@ -1078,3 +1078,76 @@ O guia também diz: `rio_nivel` é a cota arbitrária (zero da régua), ou a alt
 recusados por ciclo do `coleta_nivel_sc.py` também saíram. O `baixar_historico_dcsc.py` espera 4,5 s entre
 `historic` (limite de 15 por minuto).
 ---
+
+## C38 — Defesa Civil de SC: limites de inundação das estações — 📝 RASCUNHO, não enviado (18/12/2026, pedido do Jefferson: "Prepare")
+
+**Canal:** Sistema Integrado de Ouvidoria (ouvidoria.sc.gov.br/cidadao/), registrado com o login do Jefferson. Em
+25/11/2026, a Ouvidoria da SDC pediu que as demandas sejam registradas por ali, e não por e-mail (conversa
+`1a1fb829a4e7f51a`).
+**Tipo:** pedido de acesso à informação (LAI), órgão Secretaria de Estado da Proteção e Defesa Civil.
+**Envio:** decisão do Jefferson. O texto não leva link do site.
+
+---
+
+**Assunto:** Limites de atenção, alerta e emergência das estações de nível do rio (continuação do e-SIC 2026049897)
+
+Prezados,
+
+Peço, por gentileza, o encaminhamento à Gerência de Monitoramento e Alerta (GETIN/SDC), em continuidade ao atendimento
+e-SIC nº 2026049897 (processo SGP-e SDC 00006220/2026).
+
+Agradeço o envio do guia da API de monitoramento. Desde 18/12/2026, o projeto usa só as duas consultas do guia, com o
+texto exato e dentro dos limites de 120 requisições por minuto e 15 consultas historic por minuto.
+
+O guia não traz a classificação de inundação das estações (normal, atenção, alerta e emergência), que antes vinha no
+campo rio_alarmes. Sem ela, sete municípios ficam sem nenhuma indicação de situação no projeto, porque não têm régua
+municipal com faixas publicadas e confirmadas:
+
+- Ituporanga (DCSC-00039);
+- Ibirama (DCSC-00020);
+- Lontras (DCSC-00032);
+- Timbó (DCSC-00023);
+- Trombudo Central (DCSC-00035);
+- Vidal Ramos (DCSC-00024);
+- Botuverá (DCSC-00018).
+
+Peço uma das duas opções, a que for mais simples para a equipe:
+
+1. A tabela dos limites de atenção, alerta e emergência dessas estações, em metros, na mesma referência do campo
+   rio_nivel. Peço também a data de vigência e se cada faixa começa ao atingir ou ao ultrapassar o valor.
+2. A inclusão do campo rio_alarmes na consulta Tags_data do guia, ou outra consulta permitida que o traga.
+
+Se a classificação não for pública por decisão da Secretaria, uma resposta dizendo isso também ajuda: o projeto passa a
+informar aos moradores que a faixa estadual não é divulgada.
+
+Meu nome é Jefferson. Sou morador do Vale do Itajaí e desenvolvo um projeto sem fins comerciais sobre as enchentes dos
+rios Itajaí-Açu e Itajaí-Mirim. Ele ainda não está aberto ao público, cita a fonte de cada dado e avisa que não substitui
+a Defesa Civil. Se quiserem conhecer o projeto, basta me enviar um e-mail para cadastro.
+
+Atenciosamente,
+Jefferson — (47) 98405-6082 · haohmarusc@gmail.com
+
+---
+
+### Por que este pedido destrava as sete cidades
+
+- Com a tabela (opção 1), a faixa sai da comparação do nível com o limite **da própria estação**: mesmo código e mesma
+  régua, com fonte oficial escrita. Hoje o CLAUDE.md deixa essa comparação de fora "até haver limites oficiais e
+  referência de régua validada"; a tabela atende às duas coisas, mas mudar a regra é decisão do Jefferson.
+- Com a opção 2, nada muda no código além de voltar a pedir o campo; o motor já sabe ler `rio_alarmes`.
+
+### C39 a C45 — Os sete lembretes municipais (rascunhos no Gmail, NÃO enviados, 18/12/2026)
+
+Cada um vai como resposta na conversa já aberta, com uma ou duas perguntas.
+
+| Cidade | Para | Rascunho | O que pergunta |
+|---|---|---|---|
+| Ibirama | defesacivil@ibirama.sc.gov.br | `r5584517269818185156` | O PLAMCON 2026 já foi homologado? Qual é a tabela? |
+| Vidal Ramos | defesacivil@vidalramos.sc.gov.br | `r-1450974926491846202` | Os 3,00 m de atenção são na DCSC-00024? Quais são alerta e emergência? |
+| Lontras | gabinete@lontras.sc.gov.br (encaminhar) | `r-2822609666295106532` | A régua é a DCSC-00032? Quais são as faixas? |
+| Botuverá | defesacivil@botuvera.sc.gov.br | `r1113442314167297129` | A tabela do Decreto 3.651/2026 é lida na DCSC-00018? |
+| Timbó | defesacivil@timbo.sc.gov.br | `r5557330014824678292` | A escala 2,00 / 3,00 / 4,29 / 4,30 na DCSC-00023 está vigente? |
+| Trombudo Central | defesacivil@trombudocentral.sc.gov.br | `r1502213502572869935` | Quais são as faixas e em qual régua (DCSC-00035 ou municipal)? |
+| Ituporanga | dcituporanga@gmail.com | `r-5917062461570097446` | A classificação do Centro usa 1,4 / 1,9 / 2,6 m, na própria régua do Centro? |
+
+Só Ibirama respondeu às mensagens anteriores (05/10/2026). As outras seis estão sem resposta desde setembro ou outubro.
