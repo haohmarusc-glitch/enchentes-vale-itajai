@@ -3,6 +3,12 @@
 
 # API da Defesa Civil de SC — monitoramento.defesacivil.sc.gov.br
 
+> **NOTA DO REPO (18/12/2026) — o guia oficial substitui este levantamento no que conflitar.** A DCSC mandou o
+> "DCSC Monitoramento - Guia da API" em resposta ao C37 (e-SIC 2026049897): `docs/GUIA-API-DCSC.md`. Desde ~17/11/2026
+> a API só aceita as duas consultas do guia (`Tags_data` e `Historic`), com o texto exato, até 120 pedidos por minuto
+> e 15 `historic` por minuto por IP. A `Tags_data` do guia **não traz `rio_alarmes`**: as consultas e a seção sobre a
+> faixa estadual abaixo são históricas. Os textos usados pelos coletores ficam em `scripts/consultas_dcsc/`.
+
 Levantamento feito em 13/09/2026 a partir do bundle do próprio site.
 
 ## Endpoint

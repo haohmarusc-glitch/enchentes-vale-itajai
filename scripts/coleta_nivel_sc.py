@@ -56,11 +56,16 @@ ARMADILHAS que este coletor já trata (todas vistas em 01/09):
   11. A DCSC fechou a API numa lista de consultas (entre 17/11/2026 10h31 e 20/11: HTTP 400
       `QUERY_NOT_ALLOWED`, "Use exatamente o texto das consultas do guia da API"). As três consultas acima
       passaram a ser recusadas e o `ultimo_nivel_sc.json` parou — Brusque, Ascurra e Rio dos Cedros ficaram
-      cinza. O quarto degrau, `site`, é o texto exato da consulta do mapa deles (`consulta_dcsc_site.py`):
+      cinza. O quarto degrau era o texto exato da consulta do mapa deles (`consulta_dcsc_site.py`):
       traz nível, `type` e `filter`, mas não `rio_alarmes`, então a faixa estadual sai `indisponivel`.
       O `timestamp` dela vem SEM fuso e em hora de Brasília (`consulta_dcsc_site.instante`; a armadilha 5
       continua valendo para carimbo com offset). E o `filter` trouxe Gaspar declarando nível: ver
       `cadastro_dcsc.PASSOU_A_MEDIR_NIVEL` (a armadilha 8 vale hoje só para Blumenau).
+  12. O guia chegou (18/12/2026, resposta ao C37, `docs/GUIA-API-DCSC.md`): só a `Tags_data` e a `Historic`
+      do guia, com o texto exato, e ele NÃO traz `rio_alarmes`. Os degraus das armadilhas 9–11 (completa,
+      sem alarmes, original) saíram: eram três pedidos recusados por ciclo, contra a regra escrita da
+      fonte. `buscar()` pede só a do guia (`consulta.degrau = "guia"`), e a classificação estadual sai
+      `indisponivel` com o motivo. Se a DCSC publicar um guia novo com `rio_alarmes`, copia-se o texto.
 
 Uso:
     python3 scripts/coleta_nivel_sc.py            # imprime + grava data/tempo-real/ultimo_nivel_sc.json
@@ -88,7 +93,7 @@ from cadastro_dcsc import (  # noqa: F401  (re-exportados: quem já importava da
     SUSPEITAS,
     e_suspeita,
 )
-from consulta_dcsc_site import TAGS_DATA_DO_SITE, corpo  # armadilha 11
+from consulta_dcsc_site import corpo, tags_data  # armadilhas 11 e 12
 
 URL = "https://monitoramento.defesacivil.sc.gov.br/graphql"
 UA = "enchentes-vale-itajai/0.1 (+https://github.com/haohmarusc-glitch/enchentes-vale-itajai)"
@@ -100,58 +105,6 @@ BACIA_RE = "Itaja"       # filtro em position.bacia (case-insensitive)
 #: com fuso. Converter errado desloca a idade de toda leitura em três horas — e a idade é o que diz se o
 #: número serve. Idêntico ao `coleta_chuva_sc.py`.
 FUSO_BRASILIA = timezone(timedelta(hours=-3))
-
-#: Query validada por curl em 01/09/2026. Sempre funciona — é o fallback seguro de `buscar()`.
-QUERY = ('query Tags_data { tags_data(clients: ["secretaria-de-defesa-civil"]) { qualle_meteorologia { '
-         'codigo name { general local } timestamp position { bacia latitude longitude } '
-         'data { rio { rio_nivel { value } } chuva { acumulado { h024 { value } h168 { value } } } } } } }')
-
-#: Query enriquecida: `type`, `data.rio.{rio_nome,rio_area_drenagem}` e, desde 14/09/2026 (C7),
-#: `rio_alarmes.inundacao`. `buscar()` tenta esta primeiro e cai para `QUERY` se a API recusar.
-#:
-#: HISTÓRICO QUE IMPORTA (14/09/2026). A versão de 03/09 foi "reconstruída por nome de campo, não
-#: copiada do bundle" e NUNCA passou no host: na primeira execução real com o aviso visível, a API
-#: devolveu HTTP 400 e o coletor caiu para `QUERY` — logo `type`/`tem_nivel_do_rio` sempre vieram
-#: None e a classificação por dicionário (NAO_MEDE_NIVEL/SUSPEITAS) foi o que valeu o tempo todo.
-#: Dois defeitos de forma explicam o 400: `rio_nome` e `rio_area_drenagem` são OBJETOS na API e
-#: exigem subseleção `{ value }` (o script do Jefferson de 13/09, que funcionou, pede assim); e
-#: `filter { relacao { … } }` não aparece no levantamento por introspecção de 13/09
-#: (docs/API-DEFESA-CIVIL-SC.md). Esta versão copia a FORMA provada do script de 13/09 e deixa o
-#: `filter` de fora — `declara_nivel` passa a ser None e a rede de segurança por dicionário decide,
-#: como já decidia na prática. Se a API voltar a recusar, o aviso em `buscar()` diz, e nada regride.
-QUERY_CAMPOS_NOVOS = (
-    'query Tags_data { tags_data(clients: ["secretaria-de-defesa-civil"]) { qualle_meteorologia { '
-    'codigo name { general local } timestamp type position { bacia latitude longitude } '
-    'data { rio { rio_nome { value } rio_nivel { value } rio_area_drenagem { value } '
-    'rio_alarmes { inundacao { ativo { value } status { value } '
-    'atencao { value } alerta { value } emergencia { value } } } } '
-    'chuva { acumulado { h024 { value } h168 { value } } } } } } }'
-)
-
-#: Degrau do meio (27/10/2026, armadilha 10): a completa SEM o bloco `rio_alarmes`, que a DCSC bloqueou em
-#: 13/10/2026. Mantém `type`, `rio_nome` e `rio_area_drenagem`, que a API continua servindo.
-QUERY_SEM_ALARMES = (
-    'query Tags_data { tags_data(clients: ["secretaria-de-defesa-civil"]) { qualle_meteorologia { '
-    'codigo name { general local } timestamp type position { bacia latitude longitude } '
-    'data { rio { rio_nome { value } rio_nivel { value } rio_area_drenagem { value } } '
-    'chuva { acumulado { h024 { value } h168 { value } } } } } } }'
-)
-
-#: Último degrau (20/11/2026, armadilha 11): o texto EXATO da consulta que o mapa da DCSC faz, copiado
-#: do arquivo JavaScript do site (`consulta_dcsc_site.py`). Desde ~17/11 a API só aceita consultas de uma
-#: lista fechada (`QUERY_NOT_ALLOWED`) e recusa as três de cima. Traz nível, `type`, `filter` e chuva;
-#: NÃO traz `rio_alarmes`, então a classificação estadual sai `indisponivel`.
-QUERY_DO_SITE = TAGS_DATA_DO_SITE
-
-#: Os degraus de `buscar()`, na ordem. O nome vai para `consulta.degrau` no `ultimo_nivel_sc.json`.
-#: Os três primeiros ficam na frente para voltarem sozinhos se a DCSC reabrir a API (a completa traz a
-#: faixa estadual); custam três respostas curtas de recusa por ciclo.
-DEGRAUS: tuple[tuple[str, str], ...] = (
-    ("completa", QUERY_CAMPOS_NOVOS),
-    ("sem_alarmes", QUERY_SEM_ALARMES),
-    ("original", QUERY),
-    ("site", QUERY_DO_SITE),
-)
 
 #: As três flags que a Defesa Civil de SC publica em `rio_alarmes.inundacao`, na ordem; "normal"
 #: é a ausência das três com `ativo=true` (validado em 14/09/2026, ver classificar_alarmes).
@@ -280,47 +233,14 @@ def _post(query: str) -> dict:
                                headers={"User-Agent": UA}, timeout=60))
 
 
-def _mensagem_da_recusa(e: Exception) -> str:
-    """O que a API disse, como ela disse: `errors[].message` do GraphQL, ou o erro HTTP."""
-    arg = e.args[0] if e.args else None
-    if isinstance(arg, list):
-        mensagens = [x.get("message") for x in arg if isinstance(x, dict) and x.get("message")]
-        if mensagens:
-            return "; ".join(str(m) for m in mensagens)
-    return str(e)
-
-
 def buscar() -> tuple[list[dict], dict]:
+    """A `Tags_data` do guia da API (armadilha 12). Devolve (estações, consulta).
+
+    `consulta = {"degrau": "guia", "motivo": …}` vai para o `ultimo_nivel_sc.json`: diz que a faixa
+    estadual não foi lida (a consulta aceita não traz `rio_alarmes`), para o motor e o site não dizerem
+    "a DCSC não publicou". Recusa da API levanta, com a mensagem dela.
     """
-    Quatro degraus, nesta ordem, e a resposta real decide (armadilha 9): a completa (com `rio_alarmes`,
-    para voltar sozinha se a DCSC liberar), a mesma sem o bloco `rio_alarmes` (armadilha 10), a
-    QUERY original de 01/09 e, por último, o texto exato da consulta do site da DCSC (armadilha 11).
-    Devolve (estações, consulta), com `consulta = {"degrau", "motivo"}`
-    dizendo qual degrau respondeu e, fora do completo, o que a API recusou — é isso que vai para o
-    `ultimo_nivel_sc.json`, para o motor e o site não dizerem "a DCSC não publicou" quando o que
-    houve foi recusa à nossa leitura.
-    """
-    recusas: list[str] = []
-    for nome, query in DEGRAUS:
-        try:
-            j = _post(query)
-            if j.get("errors"):
-                raise RuntimeError(j["errors"])
-        except Exception as e:  # noqa: BLE001 — a recusa é dado: vai para o motivo
-            recusa = _mensagem_da_recusa(e)
-            recusas.append(f"{nome}: {recusa}")
-            print(f"aviso: query {nome} recusada ({recusa}); caindo para o próximo degrau", file=sys.stderr)
-            continue
-        motivo = None
-        if nome == "sem_alarmes":
-            motivo = f"rio_alarmes recusado: {recusas[0].split(': ', 1)[1]}"
-        elif nome == "original":
-            motivo = "campos novos recusados (" + "; ".join(recusas) + ")"
-        elif nome == "site":
-            motivo = ("a API só aceitou a consulta do próprio site da DCSC, que não traz rio_alarmes "
-                      f"(recusada: {recusas[0].split(': ', 1)[1]})")
-        return j["data"]["tags_data"]["qualle_meteorologia"], {"degrau": nome, "motivo": motivo}
-    raise RuntimeError("todos os degraus recusados: " + "; ".join(recusas))
+    return tags_data(_post)
 
 
 def converter(
@@ -349,7 +269,7 @@ def converter(
         rio = rio_bloco.get("rio_nivel") or {}
         val = rio.get("value")                                         # armadilha 1 (NÃO show.value)
         chuva = (((s.get("data") or {}).get("chuva") or {}).get("acumulado") or {}).get("h024") or {}
-        # Campos novos (armadilha 9): None quando QUERY_CAMPOS_NOVOS não foi aceita pela API —
+        # `type` e `filter` vêm na consulta do guia; None quando faltam na resposta —
         # nesse caso caímos nos dicionários de `cadastro_dcsc.py`, como antes.
         tipo_estacao = s.get("type")
         declara_nivel = ((s.get("filter") or {}).get("relacao") or {}).get("tem_nivel_do_rio")

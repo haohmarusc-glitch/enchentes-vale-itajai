@@ -201,10 +201,6 @@ class TestNuncaNivel(unittest.TestCase):
         self.assertNotIn("10.34", texto)
         self.assertNotIn("nivel", texto.lower())
 
-    def test_a_consulta_nao_pede_nivel(self):
-        from coleta_chuva_sc import CONSULTA
-        self.assertNotIn("rio_nivel", CONSULTA, "nem pedir o nível, para não tentar usar")
-
     def test_o_rio_fica_nulo_porque_a_fonte_da_bacia_e_nao_a_calha(self):
         leituras, _ = converter([estacao()])
         self.assertIsNone(leituras[0]["rio"])

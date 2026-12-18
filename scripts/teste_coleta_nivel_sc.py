@@ -20,6 +20,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 
 import coleta_nivel_sc
+import consulta_dcsc_site
 from coleta_nivel_sc import acumular_serie, altimetricas, buscar, converter, e_numero, hora_local
 
 
@@ -179,7 +180,7 @@ class TestBaldes(unittest.TestCase):
 
 class TestCamposNovosDaAPI(unittest.TestCase):
     """
-    Quando QUERY_CAMPOS_NOVOS é aceita, a API DECLARA tem_nivel_do_rio — e isso
+    A consulta do guia traz `filter.relacao`: a API DECLARA tem_nivel_do_rio — e isso
     tem prioridade sobre os dicionários hardcoded (NAO_MEDE_NIVEL/SUSPEITAS),
     inclusive para estações que os dicionários ainda não conhecem.
     """
@@ -208,7 +209,7 @@ class TestCamposNovosDaAPI(unittest.TestCase):
         self.assertEqual(leituras[0]["nivel_bruto_m"], 3.5)
 
     def test_sem_campos_novos_cai_no_dicionario_hardcoded(self):
-        # Sem type/filter na resposta (QUERY original), o comportamento é o de sempre.
+        # Sem type/filter na resposta, o comportamento é o de sempre.
         leituras, sem, susp, nao_mede = converter([estacao(codigo="DCSC-00026", nome="SDC-SC Blumenau", nivel=None)])
         self.assertEqual(len(nao_mede), 1)
         self.assertIsNone(nao_mede[0]["tipo_estacao"])
@@ -223,16 +224,15 @@ class TestCamposNovosDaAPI(unittest.TestCase):
 BLOQUEIO = {"message": "Operação bloqueada.", "extensions": {"code": "INTERNAL_SERVER_ERROR"}}
 
 
-class TestBuscarFallback(unittest.TestCase):
+class TestBuscarDoGuia(unittest.TestCase):
     """
-    buscar() desce três degraus (armadilhas 9 e 10): a QUERY_CAMPOS_NOVOS completa, a mesma sem
-    `rio_alarmes` e a QUERY original de 01/09. Nunca escolhe às cegas: é a resposta real que
-    decide — e o degrau usado, com o motivo, vai para `consulta`.
+    Armadilha 12 (18/12/2026): `buscar()` pede só a `Tags_data` do guia da API, com o texto exato. Os
+    degraus antigos saíram — a fonte escreveu que recusa qualquer outra consulta.
     """
 
     @staticmethod
     def _resposta(ok=True, erro=None):
-        m = unittest.mock.Mock()
+        m = unittest.mock.Mock(status_code=200 if ok else 400)
         m.raise_for_status = unittest.mock.Mock()
         corpo = (
             {"data": {"tags_data": {"qualle_meteorologia": [{"codigo": "X"}]}}}
@@ -241,107 +241,33 @@ class TestBuscarFallback(unittest.TestCase):
         m.json = unittest.mock.Mock(return_value=corpo)
         return m
 
-    def test_usa_a_completa_direto_quando_aceita(self):
+    def test_um_pedido_com_o_texto_do_guia(self):
         with unittest.mock.patch.object(coleta_nivel_sc.requests, "post",
-                                         return_value=self._resposta(ok=True)) as m, \
-                unittest.mock.patch("sys.stderr"):
+                                         return_value=self._resposta(ok=True)) as m:
             est, consulta = buscar()
         self.assertEqual(est, [{"codigo": "X"}])
-        self.assertEqual(m.call_count, 1, "aceitou de primeira, não devia descer degrau")
-        self.assertIn("rio_alarmes", m.call_args.kwargs["json"]["query"])
-        self.assertEqual(consulta, {"degrau": "completa", "motivo": None})
+        self.assertEqual(m.call_count, 1, "nenhum pedido que o guia diz que é recusado")
+        enviado = m.call_args.kwargs["json"]
+        self.assertEqual(enviado["query"], consulta_dcsc_site.TAGS_DATA_DO_GUIA)
+        self.assertEqual(enviado["operationName"], "Tags_data")
+        self.assertEqual(consulta["degrau"], "guia")
+        self.assertIn("rio_alarmes", consulta["motivo"], "o motivo diz por que não há faixa estadual")
 
-    def test_rio_alarmes_recusado_cai_para_a_sem_alarmes_e_guarda_o_motivo_real(self):
-        """O caso de 13/10/2026: só `rio_alarmes` bloqueado; `type`/`rio_nome` seguem vindo."""
-        with unittest.mock.patch.object(
-            coleta_nivel_sc.requests, "post",
-            side_effect=[self._resposta(ok=False), self._resposta(ok=True)],
-        ) as m, unittest.mock.patch("sys.stderr"):
-            est, consulta = buscar()
-        self.assertEqual(est, [{"codigo": "X"}])
-        self.assertEqual(m.call_count, 2)
-        primeira, segunda = m.call_args_list
-        self.assertIn("rio_alarmes", primeira.kwargs["json"]["query"])
-        self.assertNotIn("rio_alarmes", segunda.kwargs["json"]["query"])
-        self.assertIn("rio_nome { value }", segunda.kwargs["json"]["query"], "o degrau do meio mantém os campos novos")
-        self.assertIn(" type ", segunda.kwargs["json"]["query"])
-        self.assertEqual(consulta["degrau"], "sem_alarmes")
-        self.assertEqual(consulta["motivo"], "rio_alarmes recusado: Operação bloqueada.",
-                         "o motivo é a mensagem real da API, não texto fixo")
-
-    def test_tudo_recusado_cai_para_a_original_e_diz_as_duas_recusas(self):
-        with unittest.mock.patch.object(
-            coleta_nivel_sc.requests, "post",
-            side_effect=[self._resposta(ok=False), self._resposta(ok=False, erro={"message": "campo type inválido"}),
-                         self._resposta(ok=True)],
-        ) as m, unittest.mock.patch("sys.stderr"):
-            est, consulta = buscar()
-        self.assertEqual(est, [{"codigo": "X"}])
-        self.assertEqual(m.call_count, 3)
-        terceira = m.call_args_list[2]
-        self.assertEqual(terceira.kwargs["json"]["query"], coleta_nivel_sc.QUERY)
-        self.assertEqual(consulta["degrau"], "original")
-        self.assertIn("Operação bloqueada.", consulta["motivo"])
-        self.assertIn("campo type inválido", consulta["motivo"])
-
-    def test_avisa_uma_linha_por_degrau_que_cai(self):
-        import io
-        with unittest.mock.patch.object(
-            coleta_nivel_sc.requests, "post",
-            side_effect=[self._resposta(ok=False), self._resposta(ok=False), self._resposta(ok=True)],
-        ), unittest.mock.patch("sys.stderr", new_callable=io.StringIO) as err:
-            buscar()
-        linhas = [l for l in err.getvalue().splitlines() if l.startswith("aviso:")]
-        self.assertEqual(len(linhas), 2)
-        self.assertIn("completa", linhas[0])
-        self.assertIn("Operação bloqueada.", linhas[0])
-        self.assertIn("sem_alarmes", linhas[1])
-
-    def test_erro_http_tambem_vira_motivo(self):
-        with unittest.mock.patch.object(
-            coleta_nivel_sc.requests, "post",
-            side_effect=[coleta_nivel_sc.requests.HTTPError("400 Client Error"), self._resposta(ok=True)],
-        ), unittest.mock.patch("sys.stderr"):
-            _, consulta = buscar()
-        self.assertEqual(consulta, {"degrau": "sem_alarmes", "motivo": "rio_alarmes recusado: 400 Client Error"})
-
-    def test_propaga_erro_se_os_quatro_falharem(self):
-        with unittest.mock.patch.object(coleta_nivel_sc.requests, "post",
-                                         return_value=self._resposta(ok=False)) as m, \
-                unittest.mock.patch("sys.stderr"):
-            with self.assertRaises(RuntimeError):
+    def test_recusa_levanta_com_a_mensagem_da_api(self):
+        """A recusa vem em HTTP 400 com `errors`: a mensagem da API chega ao erro, não só "400 Client Error"."""
+        fechada = {"message": "Consulta não permitida. Use exatamente o texto das consultas do guia da API.",
+                   "extensions": {"code": "QUERY_NOT_ALLOWED"}}
+        r400 = self._resposta(ok=False, erro=fechada)
+        with unittest.mock.patch.object(coleta_nivel_sc.requests, "post", return_value=r400) as m:
+            with self.assertRaises(RuntimeError) as ctx:
                 buscar()
-        self.assertEqual(m.call_count, 4)
-
-    def test_lista_fechada_cai_para_a_consulta_do_site_e_diz_por_que(self):
-        """Armadilha 11 (20/11/2026): a API só aceita o texto das consultas do site da DCSC."""
-        fechada = {"message": "Consulta não permitida. Use exatamente o texto das consultas do guia da API "
-                              "(docs/guia-da-api.md).", "extensions": {"code": "QUERY_NOT_ALLOWED"}}
-        with unittest.mock.patch.object(
-            coleta_nivel_sc.requests, "post",
-            side_effect=[self._resposta(ok=False, erro=fechada)] * 3 + [self._resposta(ok=True)],
-        ) as m, unittest.mock.patch("sys.stderr"):
-            est, consulta = buscar()
-        self.assertEqual(est, [{"codigo": "X"}])
-        self.assertEqual(m.call_args_list[3].kwargs["json"]["query"], coleta_nivel_sc.TAGS_DATA_DO_SITE)
-        self.assertEqual(consulta["degrau"], "site")
-        self.assertIn("Consulta não permitida", consulta["motivo"], "o motivo é a mensagem real da API")
-        self.assertIn("rio_alarmes", consulta["motivo"])
-
-    def test_recusa_em_http_400_leva_a_mensagem_da_api(self):
-        """A API devolve a recusa em HTTP 400 com `errors`: o motivo não pode virar só "400 Client Error"."""
-        r400 = unittest.mock.Mock(status_code=400)
-        r400.json = unittest.mock.Mock(return_value={"errors": [{"message": "Consulta não permitida."}]})
-        ok = self._resposta(ok=True)
-        ok.status_code = 200
-        with unittest.mock.patch.object(coleta_nivel_sc.requests, "post", side_effect=[r400, ok]), \
-                unittest.mock.patch("sys.stderr"):
-            _, consulta = buscar()
-        self.assertEqual(consulta, {"degrau": "sem_alarmes", "motivo": "rio_alarmes recusado: Consulta não permitida."})
+        self.assertEqual(m.call_count, 1)
+        self.assertIn("Consulta não permitida", str(ctx.exception))
         r400.raise_for_status.assert_not_called()
 
-    def test_degrau_do_site_marca_a_faixa_estadual_indisponivel(self):
-        leituras, *_ = converter([estacao()], consulta={"degrau": "site", "motivo": "a API só aceitou …"})
+    def test_degrau_do_guia_marca_a_faixa_estadual_indisponivel(self):
+        leituras, *_ = converter([estacao()], consulta={"degrau": "guia",
+                                                        "motivo": consulta_dcsc_site.MOTIVO_SEM_ALARMES})
         cls = leituras[0]["classificacao_estadual"]
         self.assertTrue(cls["indisponivel"])
         self.assertIsNone(cls["faixa"])
@@ -388,13 +314,6 @@ class TestClassificacaoIndisponivel(unittest.TestCase):
     def test_a_serie_nao_ganha_faixa(self):
         leituras, *_ = converter([estacao(codigo="DCSC-00013", nivel=5.46)], consulta=self.SEM_ALARMES)
         self.assertIsNone(coleta_nivel_sc._linha_serie(leituras[0])["faixa_estadual"])
-
-    def test_a_query_sem_alarmes_e_a_completa_sem_o_bloco(self):
-        self.assertNotIn("rio_alarmes", coleta_nivel_sc.QUERY_SEM_ALARMES)
-        self.assertEqual(coleta_nivel_sc.QUERY_CAMPOS_NOVOS.replace(
-            "rio_alarmes { inundacao { ativo { value } status { value } "
-            "atencao { value } alerta { value } emergencia { value } } } ", ""), coleta_nivel_sc.QUERY_SEM_ALARMES)
-        self.assertEqual([n for n, _ in coleta_nivel_sc.DEGRAUS], ["completa", "sem_alarmes", "original", "site"])
 
     def test_o_arquivo_gravado_leva_a_consulta(self):
         with tempfile.TemporaryDirectory() as d, \
@@ -534,20 +453,6 @@ class TestClassificacaoEstadual(unittest.TestCase):
     def test_serie_guarda_a_faixa(self):
         leituras, *_ = converter([estacao(codigo="DCSC-00013", nivel=5.46, alarmes=alarme(atencao=1))])
         self.assertEqual(coleta_nivel_sc._linha_serie(leituras[0])["faixa_estadual"], "atencao")
-
-    def test_query_enriquecida_pede_alarmes_e_a_antiga_nao(self):
-        self.assertIn("rio_alarmes", coleta_nivel_sc.QUERY_CAMPOS_NOVOS)
-        self.assertNotIn("rio_alarmes", coleta_nivel_sc.QUERY, "o fallback validado em 01/09 não muda")
-
-    def test_query_enriquecida_tem_a_forma_que_passou_no_host_em_13_09(self):
-        """HTTP 400 em 14/09: `rio_nome`/`rio_area_drenagem` são objetos e exigem `{ value }`;
-        `filter { relacao }` não existe no levantamento por introspecção."""
-        q = coleta_nivel_sc.QUERY_CAMPOS_NOVOS
-        self.assertIn("rio_nome { value }", q)
-        self.assertIn("rio_area_drenagem { value }", q)
-        self.assertNotIn("filter", q)
-        self.assertIn("rio_alarmes { inundacao { ativo { value } status { value } "
-                      "atencao { value } alerta { value } emergencia { value } } }", q)
 
     def test_rio_nome_como_objeto_ou_cru(self):
         leituras, *_ = converter([estacao(codigo="DCSC-00013", nivel=5.0, rio_nome={"value": "Rio Itajaí-Açu"},

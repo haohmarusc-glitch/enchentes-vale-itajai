@@ -21,6 +21,10 @@ registrado em `docs/API-DEFESA-CIVIL-SC.md`. O que este script assume, e que foi
     qualquer que seja o tamanho da janela → `PROFUNDIDADE_MAX_DIAS = 88`.
   * Rajada é bloqueada → 1 s entre chamadas.
 
+GUIA DA API (18/12/2026, resposta ao C37, `docs/GUIA-API-DCSC.md`): o texto da `Historic` é o do guia, sem
+mudança (`consulta_dcsc_site.HISTORIC_DO_GUIA`); no máximo 15 `historic` por minuto por IP
+(`PAUSA_ENTRE_CHAMADAS_S`); data inicial nos últimos 90 dias; `ts` em hora de Brasília, sem fuso.
+
 CONSEQUÊNCIA QUE NÃO PODE SER ESQUECIDA: a API é uma **janela móvel de 90 dias**, não um
 arquivo histórico. 1983, 1984, 2008, 2011 e 2023 não estão aqui — continuam vindo da
 ANA/Hidroweb, do CEOPS/FURB e do ArcGIS da Prefeitura de Itajaí. O jeito de ter série longa
@@ -59,6 +63,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from comum import DADOS  # noqa: E402
+from consulta_dcsc_site import HISTORIC_DO_GUIA  # noqa: E402
 
 URL = "https://monitoramento.defesacivil.sc.gov.br/graphql"
 CLIENT = "secretaria-de-defesa-civil"
@@ -66,7 +71,9 @@ UA = "enchentes-vale-itajai (projeto comunitario de dados de enchentes)"
 
 JANELA_MAX_DIAS = 60      # ~70 passa, 90 é recusado (medido)
 PROFUNDIDADE_MAX_DIAS = 88  # startDate não volta além de ~89 dias (medido)
-PAUSA_ENTRE_CHAMADAS_S = 1.0
+#: O guia da API (18/12/2026, `docs/GUIA-API-DCSC.md`) limita a 15 `historic` por minuto por IP:
+#: 60/15 = 4 s entre pedidos, mais folga. Vale também para a segunda tentativa de uma janela.
+PAUSA_ENTRE_CHAMADAS_S = 4.5
 TIMEOUT_S = 60
 
 INTERVALOS = ("MIN_5", "MIN_10", "MIN_15", "MIN_30", "HOUR_1", "HOUR_3", "HOUR_6",
@@ -74,11 +81,9 @@ INTERVALOS = ("MIN_5", "MIN_10", "MIN_15", "MIN_30", "HOUR_1", "HOUR_3", "HOUR_6
 
 DESTINO_PADRAO = DADOS / "series" / "dcsc-baixado"
 
-QUERY = """query Historic($stationCode: String!, $startDate: String!, $endDate: String!, $interval: QueryInterval) {
-  historic(system: Qualle_Hidrometeorologia, client: "%s",
-           stationCode: $stationCode, startDate: $startDate, endDate: $endDate,
-           interval: $interval, opts: { ordenacao: ASC })
-}""" % CLIENT
+#: O texto exato do guia da API (`consulta_dcsc_site.HISTORIC_DO_GUIA`). Estação, datas e intervalo vão
+#: em `variables`, nunca no texto — o guia recusa qualquer outro.
+QUERY = HISTORIC_DO_GUIA
 
 
 class Bloqueado(RuntimeError):
@@ -149,12 +154,12 @@ def pedir(codigo: str, inicio: datetime, fim: datetime, intervalo: str,
         except Exception as exc:  # noqa: BLE001 — rede; a API só fala por `errors`
             ultimo = f"rede: {exc}"
             if tentativa < tentativas:
-                dormir(2 * tentativa)
+                dormir(max(2 * tentativa, PAUSA_ENTRE_CHAMADAS_S))
             continue
         if resposta.get("errors"):
             ultimo = (resposta["errors"][0] or {}).get("message") or "errors"
             if tentativa < tentativas:
-                dormir(2 * tentativa)
+                dormir(max(2 * tentativa, PAUSA_ENTRE_CHAMADAS_S))
             continue
         return variaveis, resposta
     raise Bloqueado(f"{codigo} {variaveis['startDate']}..{variaveis['endDate']}: {ultimo}")
