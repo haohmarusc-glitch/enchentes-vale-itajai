@@ -94,7 +94,7 @@ export default function EstadoDasBarragens({
 
             {b.percentUso !== null ? (
               <span className={estilos.capacidade}>
-                percentual de ocupação informado pela fonte: <strong>{b.percentUso.toFixed(0)}%</strong>
+                nível do reservatório, em %: <strong>{b.percentUso.toFixed(0)}%</strong>
               </span>
             ) : null}
           </div>

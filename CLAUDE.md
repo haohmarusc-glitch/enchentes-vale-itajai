@@ -259,12 +259,15 @@ Os JSONs em `data/` são a **fonte de verdade**. O site lê deles; scripts escre
 
 ### Barragens no Monitor — REGRA (07/10/2026, com `monitor-autorizado`)
 - Toque no marcador abre o painel (compacto: comportas e percentual; "Mais detalhes": o resto). Ajustes do Jefferson
-  (08/10/2026): vazões **"Não publicadas"** (nunca zero); capacidade com **"Unidade não informada"** (nada de m³);
+  (08/10/2026): vazões **"Não publicadas"** (nunca zero); capacidade em **hm³** desde 18/12/2026 (antes "Unidade não
+  informada");
   número a jusante sem o valor, **fora de qualquer classificação** até ter a referência da medição; Barragem Norte
   **"dados indisponíveis nesta fonte"**, na legenda (sem coordenada, sem marcador). Auditoria em
   `docs/BARRAGENS-NO-MONITOR.md`.
-- O percentual se chama **"Percentual de ocupação informado pela fonte"** e corresponde a atual ÷ máxima (nunca "volume
-  útil"). Escala **azul informativa**, sem faixas oficiais: nada de atenção, alerta ou emergência. Acima de 100 % sai
+- **Guia da API da DCSC (decisão do Jefferson, 18/12/2026):** a DCSC publica os mesmos números da Asthon (mesma
+  capacidade atual até a 16ª casa, mesmas máximas 99,96 e 104,03) e o guia os define: `capacidade` é volume em **hm³** e
+  o percentual é o **"Nível do reservatório, em %"** (`nivel.percentual`). São esses os nomes na tela e no chat (nunca
+  "volume útil" nem "ocupação"). Escala **azul informativa**, sem faixas oficiais: nada de atenção, alerta ou emergência. Acima de 100 % sai
   o valor real; acima de 200 % é implausível. Reservatório sem preenchimento até haver contorno confiável.
 - O nível da barragem só sai no painel, com zero e altitude coerentes (régua = altitude − zero) e o aviso de que não
   se compara com régua de rio. Nível nunca vira volume sem curva cota-volume.
