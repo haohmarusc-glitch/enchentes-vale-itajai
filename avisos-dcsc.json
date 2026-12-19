@@ -1,0 +1,371 @@
+{
+ "versao": 1,
+ "fonte": "Defesa Civil de Santa Catarina — www.defesacivil.sc.gov.br (categorias Alerta e Aviso)",
+ "fonte_url": "https://www.defesacivil.sc.gov.br/wp-json/wp/v2/posts?categories=7,6&per_page=20&_fields=id,date,date_gmt,link,title,content,categories",
+ "coletor": "github-actions",
+ "pagina_lida_em": "2026-12-19T12:49:15+00:00",
+ "assinatura": "cc330981caaf28cbbdb5eb94c4fdbe891be0d6e2bd19afd3cc18fb7a6f111a54",
+ "avisos": [
+  {
+   "id": 37215,
+   "categoria": "Alerta",
+   "titulo": "Defesa Civil de SC passa a tratar El Niño como de intensidade muito forte e reforça atenção para a primavera com previsão de chuva acima da média",
+   "publicado_em": "2026-09-29T18:02:40",
+   "publicado_em_utc": "2026-09-29T21:02:40",
+   "link": "https://defesacivil.sc.gov.br/el-nino-atinge-intensidade-muito-forte-e-reforca-atencao-para-a-primavera-em-santa-catarina/",
+   "regioes": [
+    "Norte",
+    "Sul"
+   ],
+   "estado_inteiro": true,
+   "inclui_bacia": true,
+   "trecho": "Com o fenômeno já em intensidade muito forte, estação deve ter chuva acima da média e maior frequência de temporais em Santa Catarina, especialmente entre outubro e novembro . Foto: Thiago Kaue/Secom GOVSC. A Defesa Civil de Santa Catarina e a Epagri/Ciram passam a tratar o atual El Niño como de intensidade muito forte, diante do avanço do aquecimento das águas do Oceano Pacífico Equatorial. A ava…"
+  },
+  {
+   "id": 37197,
+   "categoria": "Alerta",
+   "titulo": "Temporais atingem 18 municípios e deixam mais de 1,5 mil habitações afetadas em Santa Catarina",
+   "publicado_em": "2026-09-29T15:06:48",
+   "publicado_em_utc": "2026-09-29T18:06:48",
+   "link": "https://defesacivil.sc.gov.br/temporais-atingem-18-municipios-e-deixam-mais-de-15-mil-habitacoes-afetadas-em-santa-catarina/",
+   "regioes": [
+    "Sul",
+    "Oeste"
+   ],
+   "estado_inteiro": true,
+   "inclui_bacia": true,
+   "trecho": "Defesa Civil de Santa Catarina acompanha ocorrências registradas desde domingo (27), principalmente por granizo, vendaval e chuva intensa; sete municípios decretaram Situação de Emergência . Vendaval em Vargeão. Foto: Defesa Civil de Santa Catarina. Telhados danificados, casas atingidas pelo granizo, escolas e unidades de saúde afetadas. Esse é o cenário acompanhado pela Defesa Civil de Santa Cata…"
+  },
+  {
+   "id": 36982,
+   "categoria": "Alerta",
+   "titulo": "Temporais levam seis municípios a decretar situação de emergência e 17 registram danos em Santa Catarina",
+   "publicado_em": "2026-09-28T11:55:23",
+   "publicado_em_utc": "2026-09-28T14:55:23",
+   "link": "https://defesacivil.sc.gov.br/temporais-levam-seis-municipios-a-decretar-situacao-de-emergencia-e-17-registram-danos-em-santa-catarina/",
+   "regioes": [
+    "Sul",
+    "Oeste",
+    "Grande Oeste",
+    "Planalto Norte",
+    "Litoral Norte",
+    "Norte",
+    "Vale do Itajaí",
+    "Grande Florianópolis",
+    "Litoral Sul"
+   ],
+   "estado_inteiro": true,
+   "inclui_bacia": true,
+   "trecho": "Defesa Civil de Santa Catarina apoia os municípios com itens de assistência humanitária e segue levantando dados; tempo fica firme de quinta-feira (1º) a sábado (3) – Foto: Granizo em Santiago do Sul – Coordenadoria Regional de Defesa Civil de Chapecó Seis municípios catarinenses decretaram situação de emergência após temporais com granizo e vendaval que causaram danos em 17 cidades e afetaram 1.1…"
+  },
+  {
+   "id": 36754,
+   "categoria": "Alerta",
+   "titulo": "Temperaturas acima de 30 °C marcam o fim de semana em Santa Catarina",
+   "publicado_em": "2026-09-25T12:09:23",
+   "publicado_em_utc": "2026-09-25T15:09:23",
+   "link": "https://defesacivil.sc.gov.br/temperaturas-acima-de-30-c-marcam-o-fim-de-semana-em-santa-catarina/",
+   "regioes": [
+    "Grande Oeste",
+    "Vale do Itajaí",
+    "Médio Vale"
+   ],
+   "estado_inteiro": true,
+   "inclui_bacia": true,
+   "trecho": "Calor deve predominar no sábado e no domingo; chuva forte, raios e granizo são esperados a partir de segunda-feira (28) em grande parte do estado – Foto: Ricardo Wolffenbüttel/SECOM Depois de dias amenos, o calor retorna a Santa Catarina ao longo do fim de semana. As temperaturas podem passar dos 30 °C em algumas regiões catarinenses, enquanto o sol predomina. Temporais isolados, entretanto, ainda…"
+  },
+  {
+   "id": 36718,
+   "categoria": "Alerta",
+   "titulo": "Defesa Civil reforça apoio às famílias atingidas pelas chuvas em Santa Catarina",
+   "publicado_em": "2026-09-23T14:23:10",
+   "publicado_em_utc": "2026-09-23T17:23:10",
+   "link": "https://defesacivil.sc.gov.br/defesa-civil-reforca-apoio-as-familias-atingidas-pelas-chuvas-em-santa-catarina/",
+   "regioes": [
+    "Sul",
+    "Serra"
+   ],
+   "estado_inteiro": true,
+   "inclui_bacia": true,
+   "trecho": "Estado contabiliza 63 municípios com ocorrências, 310 pessoas desabrigadas e 828 desalojadas As chuvas intensas que atingiram Santa Catarina provocaram ocorrências em 63 municípios, com 310 pessoas desabrigadas, 828 desalojadas e 916 habitações afetadas. Diante dos impactos, a Defesa Civil de Santa Catarina mantém o atendimento às comunidades atingidas, com apoio aos municípios e encaminhamento de…"
+  },
+  {
+   "id": 36706,
+   "categoria": "Alerta",
+   "titulo": "Primavera 2026: Estação mais florida do ano também traz mais vento e temporais para SC",
+   "publicado_em": "2026-09-23T11:23:17",
+   "publicado_em_utc": "2026-09-23T14:23:17",
+   "link": "https://defesacivil.sc.gov.br/primavera-2026-estacao-mais-florida-do-ano-tambem-traz-mais-vento-e-temporais-para-sc/",
+   "regioes": [],
+   "estado_inteiro": true,
+   "inclui_bacia": true,
+   "trecho": "Meteorologista da Defesa Civil explica que o encontro de ar quente e frio favorece vendavais, granizo e tornados, e que o El Niño deve reforçar o volume de chuva na estação – Foto: Ricardo Wolffenbuttel / SECOM Conhecida como a estação das flores, a primavera colore Santa Catarina, mas também acende um alerta. O mesmo vento que espalha o pólen e faz da estação a mais florida do ano, quando ganha f…"
+  },
+  {
+   "id": 36681,
+   "categoria": "Alerta",
+   "titulo": "Chuvas intensas afetam 60 municípios em Santa Catarina e quatro decretam Situação de Emergência",
+   "publicado_em": "2026-09-22T10:41:39",
+   "publicado_em_utc": "2026-09-22T13:41:39",
+   "link": "https://defesacivil.sc.gov.br/chuvas-intensas-afetam-60-municipios-em-santa-catarina-e-quatro-decretam-situacao-de-emergencia/",
+   "regioes": [
+    "Sul",
+    "Serra",
+    "Norte",
+    "Oeste",
+    "Grande Florianópolis"
+   ],
+   "estado_inteiro": true,
+   "inclui_bacia": true,
+   "trecho": "Até o momento, Estado contabiliza 51 desabrigados, 364 desalojados e 418 habitações afetadas . Foto: Timbé do Sul. Crédito: Defesa Civil SC . A Defesa Civil de Santa Catarina contabiliza 60 municípios com registros de ocorrências provocadas pelas chuvas intensas que atingem o estado. O cenário, atualizado às 9h desta terça-feira (22), reúne impactos em 17 Regionais da Defesa Civil Estadual, com al…"
+  },
+  {
+   "id": 36477,
+   "categoria": "Alerta",
+   "titulo": "Tsunami meteorológico provoca alagamentos no Litoral Sul e semana terá mudança no tempo em Santa Catarina",
+   "publicado_em": "2026-09-21T13:23:05",
+   "publicado_em_utc": "2026-09-21T16:23:05",
+   "link": "https://defesacivil.sc.gov.br/tsunami-meteorologico-provoca-alagamentos-no-litoral-sul-e-semana-tera-mudanca-no-tempo-em-santa-catarina/",
+   "regioes": [
+    "Litoral Sul",
+    "Sul",
+    "Planalto Sul",
+    "Oeste",
+    "Planalto Norte",
+    "Norte",
+    "Meio-Oeste",
+    "Grande Florianópolis",
+    "Litoral Norte"
+   ],
+   "estado_inteiro": true,
+   "inclui_bacia": true,
+   "trecho": "Fenômeno raro elevou rapidamente o nível do mar em Jaguaruna, Laguna e Imbituba; após temporais nesta segunda-feira, massa de ar frio e seco deixa os próximos dias mais firmes e gelados . Foto: Arquivo Defesa Civil SC. Uma elevação súbita do nível do mar provocou alagamentos em Jaguaruna, Laguna e Imbituba por volta das 6h desta segunda-feira (21), em um episódio associado a um tsunami meteorológi…"
+  },
+  {
+   "id": 36213,
+   "categoria": "Alerta",
+   "titulo": "Chuva intensa no sábado e calor no domingo marcam a previsão do tempo em Santa Catarina",
+   "publicado_em": "2026-09-18T14:21:42",
+   "publicado_em_utc": "2026-09-18T17:21:42",
+   "link": "https://defesacivil.sc.gov.br/chuva-intensa-no-sabado-e-calor-no-domingo-marcam-a-previsao-do-tempo-em-santa-catarina/",
+   "regioes": [
+    "Meio-Oeste",
+    "Grande Florianópolis",
+    "Vale do Itajaí",
+    "Litoral Norte",
+    "Oeste",
+    "Sul",
+    "Norte",
+    "Litoral Sul",
+    "Planalto Sul",
+    "Planalto Norte"
+   ],
+   "estado_inteiro": true,
+   "inclui_bacia": true,
+   "trecho": "Formação de ciclone extratropical e passagem de frente fria favorecem o retorno das instabilidades; segunda-feira terá novas condições para tempo severo . Foto: Arquivo Defesa Civil SC. Após uma semana marcada pelo tempo firme em Santa Catarina, a mudança nas condições do tempo começa a ser observada nesta sexta-feira (18), com aumento da nebulosidade e atuação da circulação marítima no Litoral. A…"
+  },
+  {
+   "id": 36105,
+   "categoria": "Alerta",
+   "titulo": "Frio persiste em Santa Catarina nesta semana e chuva forte retorna a partir de sexta",
+   "publicado_em": "2026-09-14T14:02:11",
+   "publicado_em_utc": "2026-09-14T17:02:11",
+   "link": "https://defesacivil.sc.gov.br/frio-persiste-em-santa-catarina-nesta-semana-e-chuva-forte-retorna-a-partir-de-sexta/",
+   "regioes": [
+    "Sul",
+    "Meio-Oeste",
+    "Serra",
+    "Grande Oeste",
+    "Planalto Sul",
+    "Litoral Sul",
+    "Norte",
+    "Planalto Norte",
+    "Oeste"
+   ],
+   "estado_inteiro": true,
+   "inclui_bacia": true,
+   "trecho": "Defesa Civil prevê mínimas de até 5 °C e monitora novas instabilidades, enquanto entrega itens de assistência humanitária a municípios afetados pelos temporais dos últimos dias – Foto: Ricardo Wolffenbüttel / Secom O frio segue atuando em Santa Catarina ao longo desta semana. A Defesa Civil de Santa Catarina monitora as condições, com temperaturas mínimas de até 5 °C, enquanto o tempo segue mais n…"
+  },
+  {
+   "id": 35997,
+   "categoria": "Alerta",
+   "titulo": "Chuvas intensas provocam ocorrências em 37 municípios de SC; sete decretam situação de emergência",
+   "publicado_em": "2026-09-11T17:50:47",
+   "publicado_em_utc": "2026-09-11T20:50:47",
+   "link": "https://defesacivil.sc.gov.br/chuvas-intensas-provocam-ocorrencias-em-37-municipios-de-sc-sete-decretam-situacao-de-emergencia/",
+   "regioes": [
+    "Planalto Norte",
+    "Meio-Oeste",
+    "Planalto Sul",
+    "Vale do Itajaí",
+    "Grande Oeste",
+    "Sul",
+    "Norte"
+   ],
+   "estado_inteiro": true,
+   "inclui_bacia": true,
+   "trecho": "Águas de Chapecó, Canelinha, Guatambu, Joaçaba, Lebon Régis, Luzerna e Vargem Bonita estão entre os municípios afetados; Defesa Civil acompanha a situação e previsão indica melhora gradual do tempo a partir do fim de semana. Foto: Coordenadoria Regional da Defesa Civil de Jaborá. As chuvas intensas e os temporais que atingiram Santa Catarina nesta sexta-feira (11) provocaram ocorrências em 37 muni…"
+  },
+  {
+   "id": 35704,
+   "categoria": "Alerta",
+   "titulo": "Sobe para 95% a chance de El Niño muito forte entre a primavera e o verão",
+   "publicado_em": "2026-09-10T13:26:35",
+   "publicado_em_utc": "2026-09-10T16:26:35",
+   "link": "https://defesacivil.sc.gov.br/sobe-para-95-a-chance-de-el-nino-muito-forte-entre-a-primavera-e-o-verao/",
+   "regioes": [
+    "Norte",
+    "Sul",
+    "Grande Florianópolis",
+    "Vale do Itajaí",
+    "Alto Vale"
+   ],
+   "estado_inteiro": true,
+   "inclui_bacia": true,
+   "trecho": "Atualização de órgão meteorológico norte-americano mantém a Defesa Civil de Santa Catarina atenta aos possíveis impactos do fenômeno no estado – Foto: Ricardo Trida / SecomGOVSC A chance de o El Niño atingir intensidade muito forte entre setembro e dezembro subiu para 95%, segundo nova atualização divulgada nesta quinta-feira (10) pela Administração Nacional Oceânica e Atmosférica (NOAA) dos Estad…"
+  },
+  {
+   "id": 35497,
+   "categoria": "Alerta",
+   "titulo": "El Niño caminha para a intensidade máxima e Defesa Civil de Santa Catarina reforça monitoramento",
+   "publicado_em": "2026-09-09T14:56:16",
+   "publicado_em_utc": "2026-09-09T17:56:16",
+   "link": "https://defesacivil.sc.gov.br/el-nino-caminha-para-a-intensidade-maxima-e-defesa-civil-de-santa-catarina-reforca-monitoramento/",
+   "regioes": [
+    "Norte",
+    "Vale do Itajaí",
+    "Sul",
+    "Alto Vale"
+   ],
+   "estado_inteiro": true,
+   "inclui_bacia": true,
+   "trecho": "O oceano Pacífico soma 1,8 °C de anomalia térmica e caminha para confirmar, segundo a agência norte-americana NOAA, um El Niño muito forte. A intensidade não é sinônimo de mais eventos extremos, mas exige atenção. Por isso, a Defesa Civil de Santa Catarina mantém o acompanhamento contínuo da evolução do fenômeno e os possíveis impactos no estado. O monitoramento do fenômeno é feito em quatro regiõ…"
+  },
+  {
+   "id": 35452,
+   "categoria": "Alerta",
+   "titulo": "Antes do alerta, vem a prevenção: saiba como se preparar para eventos extremos",
+   "publicado_em": "2026-09-09T10:00:00",
+   "publicado_em_utc": "2026-09-09T13:00:00",
+   "link": "https://defesacivil.sc.gov.br/antes-do-alerta-vem-a-prevencao-saiba-como-se-preparar-para-eventos-extremos/",
+   "regioes": [
+    "Sul"
+   ],
+   "estado_inteiro": true,
+   "inclui_bacia": true,
+   "trecho": "Conhecer os riscos da região onde mora, acompanhar alerta e saber como agir podem fazer a diferença durante um evento extremo . Foto: Thiago Kaue – Arquivo Secom/GOVSC. Quando a chuva começa, o vento aumenta e o celular recebe um alerta da Defesa Civil, saber o que fazer pode ser tão importante quanto receber a informação. Em Santa Catarina, onde a atuação do El Niño aumenta a atenção para a ocorr…"
+  },
+  {
+   "id": 35446,
+   "categoria": "Alerta",
+   "titulo": "Semana será marcada por mudança no tempo e aumento do risco de temporais em Santa Catarina",
+   "publicado_em": "2026-09-08T13:31:47",
+   "publicado_em_utc": "2026-09-08T16:31:47",
+   "link": "https://defesacivil.sc.gov.br/semana-sera-marcada-por-mudanca-no-tempo-e-aumento-do-risco-de-temporais-em-santa-catarina/",
+   "regioes": [
+    "Sul",
+    "Vale do Itajaí"
+   ],
+   "estado_inteiro": true,
+   "inclui_bacia": true,
+   "trecho": "Instabilidades começam nesta quarta-feira e ganham força até sexta, com possibilidade de chuva intensa, vendaval, granizo e tempestades severas localizadas . Foto: Arquivo Defesa Civil de Santa Catarina. Santa Catarina terá uma mudança significativa nas condições do tempo ao longo desta semana. Depois de uma terça-feira (8) de tempo firme e frio nas primeiras horas do dia, as instabilidades retorn…"
+  },
+  {
+   "id": 35283,
+   "categoria": "Alerta",
+   "titulo": "Feriadão terá chuva, temporais e queda acentuada de temperatura em Santa Catarina",
+   "publicado_em": "2026-09-04T13:44:14",
+   "publicado_em_utc": "2026-09-04T16:44:14",
+   "link": "https://defesacivil.sc.gov.br/feriadao-tera-chuva-temporais-e-queda-acentuada-de-temperatura-em-santa-catarina/",
+   "regioes": [
+    "Serra",
+    "Sul"
+   ],
+   "estado_inteiro": true,
+   "inclui_bacia": true,
+   "trecho": "Frente fria muda o tempo nesta sexta-feira e no sábado; no domingo, temperaturas podem chegar próximas de 0 °C na Serra e no litoral terá mar agitado . Foto: Arquivo Defesa Civil de Santa Catarina. Quem vai aproveitar o feriadão em Santa Catarina deve preparar o guarda-chuva e também o agasalho. O tempo muda nesta sexta-feira (4), com chuva em todas as regiões e possibilidade de temporais, enquant…"
+  },
+  {
+   "id": 35118,
+   "categoria": "Alerta",
+   "titulo": "Semana começa com vento forte e frio e terá nova mudança no tempo a partir de sexta-feira",
+   "publicado_em": "2026-09-01T11:08:46",
+   "publicado_em_utc": "2026-09-01T14:08:46",
+   "link": "https://defesacivil.sc.gov.br/semana-comeca-com-vento-forte-e-frio-e-tera-nova-mudanca-no-tempo-a-partir-de-sexta-feira/",
+   "regioes": [
+    "Meio-Oeste",
+    "Litoral Sul",
+    "Sul",
+    "Litoral Norte",
+    "Serra",
+    "Grande Oeste",
+    "Oeste"
+   ],
+   "estado_inteiro": true,
+   "inclui_bacia": true,
+   "trecho": "Frente fria se afasta nesta terça-feira, mas atuação de ciclone extratropical mantém atenção para rajadas de vento e mar agitado no litoral; tempo fica firme entre quarta e quinta . Foto: Divulgação/Defesa Civil de Santa Catarina. Quem pretende aproveitar os próximos dias para fazer reparos em casa, principalmente em telhados e estruturas externas, deve ficar atento às condições do tempo em Santa …"
+  },
+  {
+   "id": 34990,
+   "categoria": "Alerta",
+   "titulo": "Sete municípios decretam situação de emergência e Defesa Civil entrega itens de assistência humanitária a cidades atingidas por granizo",
+   "publicado_em": "2026-08-31T11:49:55",
+   "publicado_em_utc": "2026-08-31T14:49:55",
+   "link": "https://defesacivil.sc.gov.br/sete-municipios-decretam-situacao-de-emergencia-e-defesa-civil-entrega-itens-de-assistencia-humanitaria-a-cidades-atingidas-por-granizo/",
+   "regioes": [
+    "Grande Florianópolis",
+    "Norte",
+    "Oeste",
+    "Meio-Oeste",
+    "Serra"
+   ],
+   "estado_inteiro": false,
+   "inclui_bacia": false,
+   "trecho": "Instabilidades afetaram ao menos 43 municípios catarinenses e levaram sete a decretar situação de emergênci a – Foto: Divulgação/SDC/SC Em menos de 24 horas após a solicitação de ajuda, a Defesa Civil de Santa Catarina mobilizou e disponibilizou cerca de 43,8 mil Itens de Assistência Humanitária (IAH) para auxiliar famílias atingidas pelo temporal com granizo que atingiu o estado neste fim de sema…"
+  },
+  {
+   "id": 34685,
+   "categoria": "Alerta",
+   "titulo": "Chuva intensa com granizo leva cinco municípios de Santa Catarina a decretar situação de emergência",
+   "publicado_em": "2026-08-30T10:22:15",
+   "publicado_em_utc": "2026-08-30T13:22:15",
+   "link": "https://defesacivil.sc.gov.br/chuva-intensa-com-granizo-leva-cinco-municipios-de-santa-catarina-a-decretar-situacao-de-emergencia/",
+   "regioes": [
+    "Grande Florianópolis",
+    "Grande Oeste",
+    "Oeste",
+    "Serra",
+    "Sul",
+    "Meio-Oeste",
+    "Litoral Norte",
+    "Vale do Itajaí",
+    "Planalto Sul",
+    "Litoral Sul",
+    "Planalto Norte"
+   ],
+   "estado_inteiro": false,
+   "inclui_bacia": true,
+   "trecho": "Defesa Civil acompanha o cenário com mais de mil residências afetadas e já iniciou a entrega de itens de assistência humanitária aos municípios atingidos Chuvas fortes acompanhadas de queda de granizo atingiram Santa Catarina entre a noite de sexta-feira (28) e a madrugada de domingo (30), causando danos em ao menos 23 municípios de diferentes regiões do estado. Bom Jesus, Quilombo, Ipuaçu, Biguaç…"
+  },
+  {
+   "id": 34216,
+   "categoria": "Alerta",
+   "titulo": "El Niño deve intensificar chuvas na primavera em Santa Catarina, aponta Fórum Climático",
+   "publicado_em": "2026-08-28T17:07:54",
+   "publicado_em_utc": "2026-08-28T20:07:54",
+   "link": "https://defesacivil.sc.gov.br/el-nino-deve-intensificar-chuvas-na-primavera-em-santa-catarina-aponta-forum-climatico/",
+   "regioes": [],
+   "estado_inteiro": true,
+   "inclui_bacia": true,
+   "trecho": "Previsão da Defesa Civil com outras instituições mostra aumento na frequência e intensidade de chuvas e tempestades entre setembro e novembro – Foto: Ricardo Wolffenbüttel/SECOM O inverno em Santa Catarina, período historicamente mais seco, já deu sinais da força do El Niño neste ano. A estação registrou volumes de chuva acima da média e maior frequência de tempestades severas, um comportamento fo…"
+  }
+ ],
+ "bruto": {
+  "arquivo": "avisos-dcsc-wp-json.json",
+  "sha256": "3f38548b045bb80cd74c7023fd9a438d0a888aedcc0467e284ff4c3b4815dbf8",
+  "bytes": 185628,
+  "http": 200
+ },
+ "user_agent": "enchentes-vale-itajai/0.1 (projeto aberto de dados de enchentes; contato via repositorio GitHub)",
+ "nota": "Avisos convertidos por coleta_avisos_dcsc.converter, a mesma função da VPS. publicado_em é Brasília sem fuso; pagina_lida_em é UTC. Regravado quando os avisos mudam ou a cada 2 h."
+}
