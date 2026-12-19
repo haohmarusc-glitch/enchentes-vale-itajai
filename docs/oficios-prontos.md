@@ -1079,13 +1079,16 @@ recusados por ciclo do `coleta_nivel_sc.py` também saíram. O `baixar_historico
 `historic` (limite de 15 por minuto).
 ---
 
-## C38 — Defesa Civil de SC: limites de inundação das estações — 📝 RASCUNHO, não enviado (18/12/2026, pedido do Jefferson: "Prepare")
+## C38 — Defesa Civil de SC: limites de inundação das estações — ✅ ENVIADO em 18/12/2026 pelo Jefferson, no e-SIC (atendimento nº 2026052521)
 
 **Canal:** Sistema Integrado de Ouvidoria (ouvidoria.sc.gov.br/cidadao/), registrado com o login do Jefferson. Em
 25/11/2026, a Ouvidoria da SDC pediu que as demandas sejam registradas por ali, e não por e-mail (conversa
 `1a1fb829a4e7f51a`).
 **Tipo:** pedido de acesso à informação (LAI), órgão Secretaria de Estado da Proteção e Defesa Civil.
-**Envio:** decisão do Jefferson. O texto não leva link do site.
+**Envio:** feito pelo Jefferson em 18/12/2026, à noite, no formulário E-SIC do Sistema Integrado, tipo "Solicitação
+Documentos/Informações/Lei de Acesso à Informação", sem anexo, com o assunto na primeira linha do texto (o formulário
+não tem campo de assunto). **Atendimento nº 2026052521.** A chave de consulta fica com o Jefferson, fora do
+repositório: ela abre a manifestação, que traz os dados pessoais do cadastro. O texto não leva link do site.
 
 ---
 
