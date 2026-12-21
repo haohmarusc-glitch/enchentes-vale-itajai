@@ -90,6 +90,33 @@ A política é **reutilizável** (achada em `/access/policies`, não dentro da a
 um código por e-mail e entra. **Revogar é apagar a linha.** As pré-visualizações (`*.pages.dev`) têm
 política própria em *Pages → Settings → General → Preview access*; o script não mexe nelas.
 
+### Aviso de quem entrou, pelo ntfy (21/12/2026)
+`scripts/avisar_acessos.py` lê os **registros de autenticação do Access** (o mesmo que o painel mostra em
+*Zero Trust → Insights → Logs → Logs de autenticação do Access*) e manda uma notificação pelo ntfy a cada
+entrada nova: **"Entrou no site"** ou **"Tentativa barrada no site"**, com e-mail, hora de Brasília e país.
+
+- O registro é de **login**, não de visita: quem já tem a sessão aberta volta sem gerar linha nova.
+- Só conta a aplicação do site (domínio com `enchentes`); outra aplicação da conta fica de fora.
+- **Primeira rodada não avisa nada**: marca a entrada mais recente como vista, para não disparar o
+  histórico. O estado fica em `data/tempo-real/estado_acessos.json` (fora do repositório, pelo `.gitignore`).
+- Se o ntfy falhar, o estado não avança e a entrada é avisada na rodada seguinte. Mais de 10 entradas numa
+  rodada viram um aviso de resumo.
+- **O ntfy.sh é público por tópico**: quem souber o nome lê os e-mails que passarem por ele. Use um nome
+  longo e difícil de adivinhar, ou servidor próprio com `NTFY_TOKEN`.
+
+**Configuração, uma vez só:**
+1. No token do `autorizar_email.py` (*My Profile → API Tokens → Edit*), acrescentar a permissão de conta
+   **Access: Audit Logs — Read**. Editar não troca o valor do token. Sem ela, a API responde 403 (código 10000).
+2. No `.env` da VPS: `NTFY_URL=https://ntfy.sh/<tópico>`; opcionais `NTFY_TOKEN` e `ACESSOS_IGNORAR`
+   (e-mails, separados por vírgula, que não avisam — o seu, por exemplo).
+3. Conferir: `python3 scripts/avisar_acessos.py --testar` (notificação de teste) e
+   `python3 scripts/avisar_acessos.py --listar` (entradas, sem avisar).
+4. No `crontab -e`, uma linha nova:
+
+```
+*/10 * * * * cd /opt/enchentes-vale-itajai && python3 scripts/avisar_acessos.py >> /var/log/acessos.log 2>&1
+```
+
 ### Como PUBLICAR de vez, quando decidir
 Remover a política da aplicação (ou apagar a aplicação). O site fica aberto **no mesmo endereço**, sem
 mexer em build, DNS ou código.
