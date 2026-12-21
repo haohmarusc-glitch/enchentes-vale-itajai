@@ -1153,4 +1153,18 @@ Cada um foi como resposta na conversa já aberta, com uma ou duas perguntas, com
 | Trombudo Central | defesacivil@trombudocentral.sc.gov.br | `1a28b7fdcc2c8d53` | Quais são as faixas e em qual régua (DCSC-00035 ou municipal)? |
 | Ituporanga | dcituporanga@gmail.com | `1a28b7feb98b296a` | A classificação do Centro usa 1,4 / 1,9 / 2,6 m, na própria régua do Centro? |
 
-Só Ibirama respondeu às mensagens anteriores (05/10/2026). As outras seis estão sem resposta desde setembro ou outubro.
+Até 18/12, só Ibirama tinha respondido às mensagens anteriores (05/10/2026); as outras seis estavam sem resposta desde setembro ou outubro. Em 21/12, Vidal Ramos respondeu ao C40 (abaixo).
+
+#### C40 — Vidal Ramos respondeu em 21/12/2026 — acesso liberado e resposta ✅ ENVIADA no mesmo dia
+
+- **Resposta da COMPDEC** (21/12/2026, 14h08, hora de Brasília; Gmail `1a299937815b695e`): "Poderia fazer o cadastro
+  para melhor entendermos o projeto. No aguardo!". Ainda não responde às perguntas sobre a régua e as faixas.
+- **Cadastro:** por decisão do Jefferson ("Cadastre o email"), `defesacivil@vidalramos.sc.gov.br` entrou na política
+  "Autorizados" do Cloudflare Access em 21/12/2026, pelo `scripts/autorizar_email.py` na VPS. O `--listar` conferiu:
+  8 e-mails na política.
+- **Resposta enviada** (21/12/2026; Gmail `1a299a52c29de178`), na mesma conversa, por pedido do Jefferson ("Pode enviar
+  o e-mail"). Leva o endereço do site, como a resposta a Ibirama de 05/10/2026: o e-mail já estava cadastrado, então o
+  link abre para eles (a regra de não pôr link vale para quem não tem cadastro). Repete a pergunta pendente: se os
+  3,00 m de atenção de 01/09/2026 são lidos na DCSC-00024 e quais são alerta e emergência. Avisa que Vidal Ramos fica
+  sem cor até a confirmação.
+- **Nada muda nos dados:** sem cota confirmada, Vidal Ramos continua cinza.
