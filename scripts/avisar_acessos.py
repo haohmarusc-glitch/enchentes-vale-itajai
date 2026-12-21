@@ -12,6 +12,9 @@ script lê esses registros e manda uma notificação por entrada nova:
 
 O QUE ELE VÊ E O QUE NÃO VÊ. O registro é de LOGIN, não de visita: quem já tem a
 sessão aberta volta ao site sem gerar linha nova até a sessão expirar.
+Quem não está na lista não recebe o código (o Access diz que mandou, mas não
+manda), então a tentativa quase nunca vira registro "barrado" (conferido em
+21/12/2026). O aviso que importa é o de quem entrou.
 
 PRIMEIRA RODADA. Sem estado guardado, o script marca a entrada mais recente como
 "já vista" e não avisa nada — para não disparar o histórico inteiro de uma vez.

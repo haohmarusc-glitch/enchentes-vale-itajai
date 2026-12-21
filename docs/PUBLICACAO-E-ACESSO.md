@@ -96,6 +96,11 @@ política própria em *Pages → Settings → General → Preview access*; o scr
 entrada nova: **"Entrou no site"** ou **"Tentativa barrada no site"**, com e-mail, hora de Brasília e país.
 
 - O registro é de **login**, não de visita: quem já tem a sessão aberta volta sem gerar linha nova.
+- **Tentativa barrada quase nunca aparece** (conferido em 21/12/2026). Com o login por código, o Access mostra
+  "A code has been emailed" para qualquer endereço, mas só envia o código a quem está na lista; sem código, o
+  login não se completa e **a tentativa não fica registrada** (teste com um e-mail fora da lista: `--listar`
+  mostrou só o login do Jefferson). O aviso útil é o de **quem entrou**; o de barrado fica para o caso raro de
+  o Access gravar uma recusa.
 - Só conta a aplicação do site (domínio com `enchentes`); outra aplicação da conta fica de fora.
 - **Primeira rodada não avisa nada**: marca a entrada mais recente como vista, para não disparar o
   histórico. O estado fica em `data/tempo-real/estado_acessos.json` (fora do repositório, pelo `.gitignore`).
