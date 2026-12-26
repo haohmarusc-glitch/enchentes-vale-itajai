@@ -1,0 +1,251 @@
+{
+  "fonte": "https://api-scr.uniparking.com.br/v1/defesa-civil-taio/dados/cards?v=1",
+  "coletado_em": "2026-12-26T11:46:12.497729+00:00",
+  "leituras": [
+    {
+      "estacao": "Taió — Rio Itajaí do Oeste, Centro",
+      "rio": "itajai-acu",
+      "cidade": "taio",
+      "nivel_m": 3.08,
+      "medido_em": "2026-12-26T08:40:00",
+      "usar_para_cota": true
+    }
+  ],
+  "barragem": {
+    "nome": "Barragem Oeste (Taió)",
+    "montante_m": 4.85,
+    "jusante_m": 3.08,
+    "comportas": {
+      "abertas": 7,
+      "total": 7,
+      "todas_abertas": true,
+      "regime": "vertendo"
+    },
+    "extravasor": "–",
+    "medido_em": "2026-12-26T08:40:00"
+  },
+  "chuva_mm": {
+    "h1": 0.0,
+    "h12": 0.0,
+    "h24": 25.6,
+    "h48": 26.0
+  },
+  "historico": [
+    {
+      "medido_em": "2026-12-25T09:55:00",
+      "nivel_m": 2.31,
+      "chuva_mm": 0.0,
+      "montante_m": 3.0,
+      "jusante_m": 2.31,
+      "comportas_abertas": null,
+      "comportas_fechadas": null
+    },
+    {
+      "medido_em": "2026-12-25T10:55:00",
+      "nivel_m": 2.31,
+      "chuva_mm": 0.0,
+      "montante_m": 3.0,
+      "jusante_m": 2.31,
+      "comportas_abertas": null,
+      "comportas_fechadas": null
+    },
+    {
+      "medido_em": "2026-12-25T11:55:00",
+      "nivel_m": 2.31,
+      "chuva_mm": 0.0,
+      "montante_m": 3.0,
+      "jusante_m": 2.31,
+      "comportas_abertas": null,
+      "comportas_fechadas": null
+    },
+    {
+      "medido_em": "2026-12-25T12:55:00",
+      "nivel_m": 2.29,
+      "chuva_mm": 0.0,
+      "montante_m": 3.0,
+      "jusante_m": 2.29,
+      "comportas_abertas": null,
+      "comportas_fechadas": null
+    },
+    {
+      "medido_em": "2026-12-25T13:55:00",
+      "nivel_m": 2.28,
+      "chuva_mm": 0.0,
+      "montante_m": 3.0,
+      "jusante_m": 2.28,
+      "comportas_abertas": null,
+      "comportas_fechadas": null
+    },
+    {
+      "medido_em": "2026-12-25T14:55:00",
+      "nivel_m": 2.25,
+      "chuva_mm": 3.0,
+      "montante_m": 3.0,
+      "jusante_m": 2.25,
+      "comportas_abertas": null,
+      "comportas_fechadas": null
+    },
+    {
+      "medido_em": "2026-12-25T15:55:00",
+      "nivel_m": 2.22,
+      "chuva_mm": 0.0,
+      "montante_m": 3.0,
+      "jusante_m": 2.22,
+      "comportas_abertas": null,
+      "comportas_fechadas": null
+    },
+    {
+      "medido_em": "2026-12-25T16:55:00",
+      "nivel_m": 2.2,
+      "chuva_mm": 0.0,
+      "montante_m": 3.0,
+      "jusante_m": 2.2,
+      "comportas_abertas": null,
+      "comportas_fechadas": null
+    },
+    {
+      "medido_em": "2026-12-25T17:55:00",
+      "nivel_m": 2.16,
+      "chuva_mm": 0.0,
+      "montante_m": 3.1,
+      "jusante_m": 2.16,
+      "comportas_abertas": null,
+      "comportas_fechadas": null
+    },
+    {
+      "medido_em": "2026-12-25T18:55:00",
+      "nivel_m": 2.11,
+      "chuva_mm": 22.6,
+      "montante_m": 3.1,
+      "jusante_m": 2.11,
+      "comportas_abertas": null,
+      "comportas_fechadas": null
+    },
+    {
+      "medido_em": "2026-12-25T19:55:00",
+      "nivel_m": 2.18,
+      "chuva_mm": 0.0,
+      "montante_m": 3.1,
+      "jusante_m": 2.18,
+      "comportas_abertas": null,
+      "comportas_fechadas": null
+    },
+    {
+      "medido_em": "2026-12-25T20:55:00",
+      "nivel_m": 2.22,
+      "chuva_mm": 0.0,
+      "montante_m": 3.1,
+      "jusante_m": 2.22,
+      "comportas_abertas": null,
+      "comportas_fechadas": null
+    },
+    {
+      "medido_em": "2026-12-25T21:55:00",
+      "nivel_m": 2.28,
+      "chuva_mm": 0.0,
+      "montante_m": 3.1,
+      "jusante_m": 2.28,
+      "comportas_abertas": null,
+      "comportas_fechadas": null
+    },
+    {
+      "medido_em": "2026-12-25T22:55:00",
+      "nivel_m": 2.32,
+      "chuva_mm": 0.0,
+      "montante_m": 3.1,
+      "jusante_m": 2.32,
+      "comportas_abertas": null,
+      "comportas_fechadas": null
+    },
+    {
+      "medido_em": "2026-12-25T23:55:00",
+      "nivel_m": 2.34,
+      "chuva_mm": 0.0,
+      "montante_m": 3.1,
+      "jusante_m": 2.34,
+      "comportas_abertas": null,
+      "comportas_fechadas": null
+    },
+    {
+      "medido_em": "2026-12-26T00:55:00",
+      "nivel_m": 2.4,
+      "chuva_mm": 0.0,
+      "montante_m": 3.1,
+      "jusante_m": 2.4,
+      "comportas_abertas": null,
+      "comportas_fechadas": null
+    },
+    {
+      "medido_em": "2026-12-26T01:55:00",
+      "nivel_m": 2.5,
+      "chuva_mm": 0.0,
+      "montante_m": 3.1,
+      "jusante_m": 2.5,
+      "comportas_abertas": null,
+      "comportas_fechadas": null
+    },
+    {
+      "medido_em": "2026-12-26T02:55:00",
+      "nivel_m": 2.64,
+      "chuva_mm": 0.0,
+      "montante_m": 3.1,
+      "jusante_m": 2.64,
+      "comportas_abertas": null,
+      "comportas_fechadas": null
+    },
+    {
+      "medido_em": "2026-12-26T03:55:00",
+      "nivel_m": 2.76,
+      "chuva_mm": 0.0,
+      "montante_m": 3.1,
+      "jusante_m": 2.76,
+      "comportas_abertas": null,
+      "comportas_fechadas": null
+    },
+    {
+      "medido_em": "2026-12-26T04:55:00",
+      "nivel_m": 2.86,
+      "chuva_mm": 0.0,
+      "montante_m": 3.1,
+      "jusante_m": 2.86,
+      "comportas_abertas": null,
+      "comportas_fechadas": null
+    },
+    {
+      "medido_em": "2026-12-26T05:55:00",
+      "nivel_m": 2.95,
+      "chuva_mm": 0.0,
+      "montante_m": 3.1,
+      "jusante_m": 2.95,
+      "comportas_abertas": null,
+      "comportas_fechadas": null
+    },
+    {
+      "medido_em": "2026-12-26T06:55:00",
+      "nivel_m": 3.01,
+      "chuva_mm": 0.0,
+      "montante_m": 3.1,
+      "jusante_m": 3.01,
+      "comportas_abertas": null,
+      "comportas_fechadas": null
+    },
+    {
+      "medido_em": "2026-12-26T07:55:00",
+      "nivel_m": 3.06,
+      "chuva_mm": 0.0,
+      "montante_m": 4.85,
+      "jusante_m": 3.06,
+      "comportas_abertas": null,
+      "comportas_fechadas": null
+    },
+    {
+      "medido_em": "2026-12-26T08:40:00",
+      "nivel_m": 3.08,
+      "chuva_mm": 0.0,
+      "montante_m": 4.85,
+      "jusante_m": 3.08,
+      "comportas_abertas": 7,
+      "comportas_fechadas": 0
+    }
+  ]
+}
